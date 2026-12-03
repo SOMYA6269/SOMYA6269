@@ -1,57 +1,56 @@
-# Profile design and sources
+# Profile design and maintenance
 
-## Maintain the portfolio
+The README is a collection of self-contained SVG scenes with native GitHub links and a complete expandable text portfolio. No page JavaScript, tracking, remote fonts or external image host is required. All original identity, product, project and technology information remains in `scripts/profile-content.json`.
 
-1. Edit identity, links and descriptions in [profile-content.json](../scripts/profile-content.json). Short card copy is kept separately from the full accessible descriptions.
-2. Edit compositions in [profile-panels.cjs](../scripts/profile-panels.cjs). Shared palette, SVG primitives and README assembly live in [build-profile.cjs](../scripts/build-profile.cjs).
-3. Run `node scripts/build-profile.cjs` from the repository root. Node.js is sufficient; the licensed typography library and font are local. No installation, build service or remote font is required.
-4. Inspect GitHub-rendered output on desktop and phones. Commit the generated SVGs with their sources.
+## Build and update
 
-The compact system uses near-black `#0C0E12`, warm white, muted gray, `#F26A21`, `#FF8A3D` and `#D94F0B`. Inter is outlined into reusable SVG glyphs by [svg-type.cjs](../scripts/svg-type.cjs), so browsers do not substitute fonts. SVG titles/descriptions and README alt text retain the meaning; an expandable native-text portfolio provides selectable descriptions and links.
+- `node scripts/build-profile.cjs`: rebuild the portfolio and the activity visual from its stored snapshot. Node.js is sufficient; the licensed Inter font and outline library are local.
+- `scripts/studio-scene.cjs`: animated identity hero and registered character loop.
+- `scripts/digital-world.cjs`: Vayli launch panel, distinct game canvases, editorial project rows, toolkit rack, workshop, pipeline, shipping ledger and closing scene.
+- `scripts/studio-motion.cjs`: shared motion timing and reduced-motion behavior.
+- `scripts/update-activity.cjs`: retrieve the real GitHub calendar.
+- `scripts/render-activity.cjs`: deterministic activity rendering from saved JSON.
 
-Wide panels have self-contained SVG media queries that adjust text within the same aspect ratio when the image itself is narrow. They do not depend on page CSS, JavaScript, picture-element rewriting or GitHub theme scripts. Linked cards are direct `<a><img></a>` elements; two columns wrap naturally on phones. The hero illustration preserves the original likeness; the unmodified photograph remains available. A circular crop is also available as `profile/portrait-circle.svg`.
+Wide assets adapt internally for narrow image viewports. Linked cards use direct `<a><img></a>` elements and wrap into one column on phones. Inter is outlined into reusable glyphs, so rendered text does not depend on a visitor's installed fonts. Titles, descriptions, alt text and the native text portfolio preserve accessibility.
 
-Raster content is embedded once per SVG and reused through symbols. The optimized Vayli WebP is derived from the authentic PNG; the original remains unchanged. No fabricated product screenshots, tracking pixels, statistics widgets or external SVG requests are used.
+The palette remains `#0C0E12`, warm white, muted gray and restrained accents `#F26A21`, `#FF8A3D`, `#D94F0B`. The scene formats alternate deliberately: hero, product launch, game boards, quiet project rows, mascot field note, instrument rack, illustrated workbench, pipeline, product ledger, activity landscape and closing character.
 
-## Backup
+## Original art and motion
 
-[README.before-compact-redesign.md](../backups/README.before-compact-redesign.md) is the exact README before this iteration. Its previous visual assets are copied into `backups/assets/profile/`, preserving its relative image paths. Original photographs, icons and screenshots remain in this repository. The older metadata, technology and founder-story assets remain available but are not used by the compact README.
+[Character poses and exact prompt](characters/README.md) document the new built-in image_gen asset sheet. The [workspace atlas and prompt](illustrations/workspace/README.md) document the earlier four-frame typing/blink loop. The [editorial portrait record](illustrations/README.md) remains available. Original photographs, prior illustrations and master PNGs remain preserved; masters are not fetched by the README.
 
-## Asset provenance and licenses
+The current character is an original likeness of Somya, not a reference-profile or franchise character. The workshop combines authentic product imagery with an explicitly illustrated desk metaphor. The parcel is a conceptual shipping motif, not a physical product claim.
 
-Retrieved or reviewed on 2026-12-03:
+Identity and Vayli introductions play once and settle. Character, route and pipeline motions are slow and purposeful; most tools stay still. Reduced motion stops animated elements and reveals complete static identity and product content. No contribution counts are animated or presented as live telemetry.
 
-| Local source | Original source | Use |
-| --- | --- | --- |
-| `somya-modi.webp` | [Modi Studio About](https://modistudio.online/about), image `/assets/somya-modi-C_YwNbk3.webp` | Authentic founder portrait; face unchanged. |
-| `vayli-desktop.png` | [Vayli](https://vayli.in), image `/images/product/theme-emberdark-home-1200.png` | Actual product interface. Demonstration values within it are not profile statistics. |
-| `vayli-ui.webp` | Local, optimized copy of `vayli-desktop.png` | Smaller embedded product image; original retained. |
-| `vayli.png` | <https://vayli.in/icon-96.png> | Vayli icon. |
-| `arrow-maze.webp` | <https://modistudio.online/assets/newlogo-qEbohXc6.webp> | Actual Arrow Maze icon. |
-| `draw-shapes.webp` | <https://modistudio.online/assets/Drawshapelogo-CnaZdF4Q.webp> | Actual Draw Shapes icon. |
-| `brand/modi-studio-mark.svg` | <https://modistudio.online/brand/modi-icon.svg> | Real studio mark, adapted to the dark palette without changing its geometry. |
-| `technology/*.svg` | [Devicon](https://github.com/devicons/devicon), `icons/<name>/<variant>.svg` | Actual marks, rendered monochrome; originals retained. [MIT license](technology/LICENSE). REST APIs uses an ordinary interface symbol, not an invented brand logo. |
-| `fonts/Inter.ttf` | [Google Fonts Inter](https://github.com/google/fonts/tree/main/ofl/inter), `Inter[opsz,wght].ttf` | Inter outlines. [SIL Open Font License](fonts/OFL.txt). |
-| `scripts/vendor/opentype.min.js` | [opentype.js 1.3.4](https://www.npmjs.com/package/opentype.js/v/1.3.4) | Local authoring library. [MIT license](../scripts/vendor/LICENSE.opentype). Never loaded by the profile. |
+## Factual data
 
-Devicon variants: Android plain, Kotlin plain, Java plain, React original, Next.js plain, TypeScript plain, JavaScript plain, Node.js plain, Express original, Firebase plain, MongoDB plain, Git plain, GitHub original, VS Code plain, Figma plain.
+- [Product availability evidence](products/availability.json) records checked destinations and date. The shipping ledger is an availability index, with no fabricated launch dates or release order.
+- [Activity data and methodology](stats/README.md) explain the real rolling calendar and automatic refresh.
+- [The previous README backup](../backups/README.before-compact-redesign.md) and its assets remain available. Git history preserves later iterations.
 
-## Content evidence
+## Image and technology sources
 
-Identity, founder positioning and the technology list are preserved from the owner's instructions and existing README. Repository manifests additionally support React, JavaScript, TypeScript, Node.js, Express and MongoDB. Do not add technologies because they are fashionable.
+| Local original | Source and context |
+| --- | --- |
+| `somya-modi.webp` | Somya's authentic photograph from [Modi Studio About](https://modistudio.online/about), `/assets/somya-modi-C_YwNbk3.webp`. |
+| `vayli-desktop.png` | Authentic product image from [Vayli](https://vayli.in), `/images/product/theme-emberdark-home-1200.png`. Demonstration values within it are not profile statistics. |
+| `vayli-ui.webp` | Optimized local derivative of that unchanged PNG. |
+| `vayli.png` | <https://vayli.in/icon-96.png>. |
+| `arrow-maze.webp` | <https://modistudio.online/assets/newlogo-qEbohXc6.webp>. |
+| `draw-shapes.webp` | <https://modistudio.online/assets/Drawshapelogo-CnaZdF4Q.webp>. |
+| `brand/modi-studio-mark.svg` | <https://modistudio.online/brand/modi-icon.svg>, adapted to the dark palette without changing its geometry. |
+| `technology/*.svg` | Authentic [Devicon](https://github.com/devicons/devicon) marks; [MIT license](technology/LICENSE) retained. Black/white marks receive dark-background contrast adaptations. REST uses a generic interface symbol. |
+| `fonts/Inter.ttf` | [Google Fonts Inter](https://github.com/google/fonts/tree/main/ofl/inter); [SIL OFL](fonts/OFL.txt). |
+| `../scripts/vendor/opentype.min.js` | Local [opentype.js 1.3.4](https://www.npmjs.com/package/opentype.js/v/1.3.4) authoring library; [MIT license](../scripts/vendor/LICENSE.opentype). Never run in the README. |
 
-- Vayli capabilities and flagship positioning: [Vayli](https://vayli.in) and [Modi Studio About](https://modistudio.online/about).
-- Game descriptions and Google Play URLs: [Arrow Maze](https://modistudio.online/games/arrow-maze) and [Draw Shapes](https://modistudio.online/games/draw-shapes).
-- House of Shades: `package.json` and `src/components/` in [House-Of-Shades](https://github.com/SOMYA6269/House-Of-Shades).
-- Hotel Lagan Palace: `package.json`, `src/components/sections/` and `src/assets/` in [HotelLaganPalace](https://github.com/SOMYA6269/HotelLaganPalace).
-- Prime Properties API: `README.md` and `package.json` in [statebackend](https://github.com/SOMYA6269/statebackend).
-- ScoreHub Live: `README.md`, `package.json`, `models/` and `routes/` in [Sports-Planning-Assistant](https://github.com/SOMYA6269/Sports-Planning-Assistant); no individual-authorship or adoption claim is made.
-- Social links: [Vayli About](https://vayli.in/about/). YouTube `@vayli.in1` and Instagram `modistudi0` returned 200. LinkedIn returns 999 to automated requests; its existing studio URL is preserved.
+## Content provenance
 
-## Previous signature iteration
+Founder positioning and the stack are preserved from the owner's instructions and existing profile. React, JavaScript, TypeScript, Node.js, Express and MongoDB are additionally supported by selected repositories' manifests.
 
-That iteration introduced an explicitly requested illustrated derivative generated with built-in image_gen. See [portrait provenance, prompt and references](illustrations/README.md). Technology marks retain their source colors, with dark-background contrast adaptations for black/white marks. Contextual project motifs and functional pipeline icons are original SVG details. Two restrained SVG CSS animations honor reduced-motion preferences. Earlier descriptions of a photographic hero, monochrome marks and unanimated visuals refer to the previous iteration.
+- [Vayli](https://vayli.in) and [Modi Studio About](https://modistudio.online/about): capabilities and flagship positioning.
+- [Arrow Maze](https://modistudio.online/games/arrow-maze) and [Draw Shapes](https://modistudio.online/games/draw-shapes): descriptions and actual Google Play links.
+- [House-Of-Shades](https://github.com/SOMYA6269/House-Of-Shades), [HotelLaganPalace](https://github.com/SOMYA6269/HotelLaganPalace), [statebackend](https://github.com/SOMYA6269/statebackend), [Sports-Planning-Assistant](https://github.com/SOMYA6269/Sports-Planning-Assistant): existing project descriptions and source. No individual-authorship, adoption or launch claims are added.
+- [Vayli About](https://vayli.in/about/): existing LinkedIn, YouTube and Instagram destinations. LinkedIn blocks automated requests; its exact studio URL is preserved.
 
-## Animated studio iteration
-
-The current hero is a four-frame illustrated laptop workspace with a one-time identity boot sequence. Vayli opens into its authentic screenshot; the existing content and links are preserved. [Workspace provenance, exact prompt, reference research and motion behavior](illustrations/workspace/README.md) document the built-in image_gen source and local SVG implementation. The master PNG is not loaded by the profile. Reduced motion presents the full static identity and product screenshot immediately.
+The newly supplied reference screenshots and the [reference repository](https://github.com/Meghamittal0920/Meghamittal0920) informed rhythm and composition only. Their artwork, vocabulary, statistics and layout were not copied.

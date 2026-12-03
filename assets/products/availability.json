@@ -1,0 +1,9 @@
+{
+  "checkedOn": "2026-12-03",
+  "meaning": "Availability snapshot, not release dates or release order",
+  "products": [
+    {"name":"Vayli","platform":"Windows","url":"https://vayli.in","httpStatus":200},
+    {"name":"Arrow Maze","platform":"Android","url":"https://play.google.com/store/apps/details?id=com.modistudio.arrowmaze","httpStatus":200},
+    {"name":"Draw Shapes","platform":"Android","url":"https://play.google.com/store/apps/details?id=com.modistudio.drawshapes","httpStatus":200}
+  ]
+}

@@ -24,6 +24,8 @@
 <a href="https://github.com/SOMYA6269/Sports-Planning-Assistant"><img src="assets/profile/scorehub-live.svg" width="400" alt="ScoreHub Live. A sports scoring application with live match updates and a match management dashboard. TypeScript · Node.js · Socket.IO. View project."></a>
 </p>
 
+<img src="assets/profile/field-note.svg" width="100%" alt="From an idea to something you can use. An original Somya mascot carries a conceptual software parcel.">
+
 <img src="assets/profile/technology-heading.svg" width="100%" alt="03 / Technology — The working toolkit.">
 
 <img src="assets/profile/development.svg" width="100%" alt="Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic technology marks in brand colors.">
@@ -33,11 +35,19 @@
 <img src="assets/profile/tools.svg" width="400" alt="Tools — Git, GitHub, VS Code and Figma.">
 </p>
 
-<img src="assets/profile/process.svg" width="100%" alt="04 / From Idea to Release — Idea → Design → Build → Test → Ship.">
+<img src="assets/profile/workshop.svg" width="100%" alt="Somya&apos;s workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.">
+
+<img src="assets/profile/process.svg" width="100%" alt="05 / From Idea to Release — Idea → Design → Build → Test → Ship.">
 
 <p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
 
-<img src="assets/profile/footer.svg" width="100%" alt="Building useful software at Modi Studio.">
+<img src="assets/profile/shipping-ledger.svg" width="100%" alt="Shipping ledger — Vayli for Windows, Arrow Maze and Draw Shapes for Android. Availability snapshot, with no invented release dates.">
+
+<img src="assets/stats/activity.svg" width="100%" alt="Real GitHub calendar activity. Desktop: one building per day, height log-scaled by contributions. Phone: exact monthly totals. Snapshot and source data are available in the repository.">
+
+<p><sub>Daily GitHub contribution counts · Log-scaled building heights · <a href="assets/stats/activity.json">Source data</a> · <a href="scripts/update-activity.cjs">Generator</a></sub></p>
+
+<img src="assets/profile/footer.svg" width="100%" alt="Keep building. Keep shipping. Building useful software at Modi Studio.">
 
 <p><sub><a href="https://modistudio.online">Studio</a> · <a href="https://vayli.in">Vayli</a> · <a href="https://github.com/SOMYA6269">GitHub</a> · <a href="https://www.linkedin.com/company/138694433/">LinkedIn</a> · <a href="https://www.youtube.com/@vayli.in1">YouTube</a> · <a href="https://www.instagram.com/modistudi0/">Instagram</a></sub></p>
 

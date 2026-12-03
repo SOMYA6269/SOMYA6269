@@ -30,7 +30,11 @@ module.exports = `
 .tool-orbit{transform-box:fill-box;transform-origin:center;animation:toolkitOrbit 36s linear infinite}
 .tool-ready{animation:toolkitReady 12s ease-in-out infinite}
 .release-packet{opacity:0;animation:releasePacket 12s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){
+@keyframes stageActive{0%,18%{fill:#241A14;stroke:#F26A21}22%,100%{fill:#111419;stroke:#282E37}}
+.stage-card rect{animation:stageActive 15s ease infinite}
+.stage-1 rect{animation-delay:-12s}.stage-2 rect{animation-delay:-9s}.stage-3 rect{animation-delay:-6s}.stage-4 rect{animation-delay:-3s}
+@media(prefers-reduced-motion:reduce){.stage-card rect{animation:none!important}
+
  .identity-enter,.intro-role,.intro-statement,.ready-line,.workspace-frames,.workspace-window,.build-phase,.ship-phase,.product-ui,.product-hint,.maze-route,.draw-route,.tool-orbit,.tool-ready,.release-packet{animation:none!important;opacity:1;clip-path:none;transform:none;stroke-dashoffset:0}
  .boot-line,.build-phase,.release-packet{display:none}
 }

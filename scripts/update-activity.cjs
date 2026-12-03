@@ -1,0 +1,20 @@
+// Read-only GraphQL collection; only aggregate dates/counts are persisted.
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const args=process.argv.slice(2),value=k=>args.includes(k)?args[args.indexOf(k)+1]:undefined;
+const day=value('--date')||new Date().toISOString().slice(0,10);
+if(!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Expected an ISO snapshot date');
+const end=new Date(day+'T23:59:59Z'),start=new Date(end);start.setUTCDate(start.getUTCDate()-364);start.setUTCHours(0,0,0,0);
+const login='SOMYA6269',from=start.toISOString(),to=end.toISOString();
+const query=`query { user(login: "${login}") { contributionsCollection(from: "${from}", to: "${to}") { contributionCalendar { totalContributions weeks { firstDay contributionDays { date contributionCount contributionLevel weekday } } } } } }`;
+const input=value('--input');
+const raw=JSON.parse(input?fs.readFileSync(path.resolve(input),'utf8').replace(/^\uFEFF/,''):cp.execFileSync('gh',['api','graphql','-f','query='+query],{encoding:'utf8',maxBuffer:2*1024*1024,timeout:30000}));
+if(raw.errors)throw Error('GitHub GraphQL returned errors; retaining previous snapshot');
+const calendar=raw.data?.user?.contributionsCollection?.contributionCalendar;
+if(!calendar)throw Error('Missing GitHub calendar; retaining previous snapshot');
+const days=calendar.weeks.flatMap(w=>w.contributionDays);
+if(days.length!==365||days[0].date!==from.slice(0,10)||days.at(-1).date!==day||new Set(days.map(d=>d.date)).size!==365||days.some((d,i)=>!Number.isInteger(d.contributionCount)||d.contributionCount<0||!Number.isInteger(d.weekday)||d.weekday!==new Date(d.date+'T00:00:00Z').getUTCDay()||(i>0&&Date.parse(d.date)-Date.parse(days[i-1].date)!==86400000))||days.reduce((s,d)=>s+d.contributionCount,0)!==calendar.totalContributions)throw Error('Calendar failed validation; retaining previous snapshot');
+const snapshot={schemaVersion:1,login,source:'GitHub GraphQL contributionCalendar',updatedOn:day,from,to,totalContributions:calendar.totalContributions,weeks:calendar.weeks};
+fs.mkdirSync(path.join(root,'assets/stats'),{recursive:true});
+fs.writeFileSync(path.join(root,'assets/stats/activity.json'),JSON.stringify(snapshot,null,2)+'\n');
+console.log(require('./render-activity.cjs')());

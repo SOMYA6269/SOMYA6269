@@ -46,6 +46,7 @@ function save(id,w,h,title,desc,body,extra='') {
 }
 fs.mkdirSync(out,{recursive:true});
 require('./profile-panels.cjs')({C,content,text,label,lines,rect,rule,arrow,image,mark,icon,responsive,save,width:type.width});
+require('./render-activity.cjs')();
 const esc=type.esc;
 const panel=(id,alt,width='100%')=>`<img src="assets/profile/${id}.svg" width="${width}" alt="${esc(alt)}">`;
 const linked=(id,alt,url,width='100%')=>`<a href="${esc(url)}">${panel(id,alt,width)}</a>`;
@@ -69,17 +70,27 @@ ${row(content.projects.slice(0,2).map(p=>linked(p.id,p.name+'. '+p.description+'
 
 ${row(content.projects.slice(2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
 
+${panel('field-note','From an idea to something you can use. An original Somya mascot carries a conceptual software parcel.')}
+
 ${panel('technology-heading','03 / Technology — The working toolkit.')}
 
 ${panel('development','Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic technology marks in brand colors.')}
 
 ${row([panel('backend','Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.','400'),panel('tools','Tools — Git, GitHub, VS Code and Figma.','400')])}
 
-${panel('process','04 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
+${panel('workshop',"Somya's workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.")}
+
+${panel('process','05 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
 
 <p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
 
-${panel('footer','Building useful software at Modi Studio.')}
+${panel('shipping-ledger','Shipping ledger — Vayli for Windows, Arrow Maze and Draw Shapes for Android. Availability snapshot, with no invented release dates.')}
+
+<img src="assets/stats/activity.svg" width="100%" alt="Real GitHub calendar activity. Desktop: one building per day, height log-scaled by contributions. Phone: exact monthly totals. Snapshot and source data are available in the repository.">
+
+<p><sub>Daily GitHub contribution counts · Log-scaled building heights · <a href="assets/stats/activity.json">Source data</a> · <a href="scripts/update-activity.cjs">Generator</a></sub></p>
+
+${panel('footer','Keep building. Keep shipping. Building useful software at Modi Studio.')}
 
 <p><sub><a href="${L.studio}">Studio</a> · <a href="${L.vayli}">Vayli</a> · <a href="${L.github}">GitHub</a> · <a href="${L.linkedin}">LinkedIn</a> · <a href="${L.youtube}">YouTube</a> · <a href="${L.instagram}">Instagram</a></sub></p>
 
