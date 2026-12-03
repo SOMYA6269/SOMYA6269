@@ -1,6 +1,7 @@
 // Self-contained SVG authoring. Motion uses embedded CSS; no profile JavaScript.
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 const type = require('./svg-type.cjs');
 const content = require('./profile-content.json');
 const root = path.resolve(__dirname, '..');
@@ -48,7 +49,11 @@ fs.mkdirSync(out,{recursive:true});
 require('./profile-panels.cjs')({C,content,text,label,lines,rect,rule,arrow,image,mark,icon,responsive,save,width:type.width});
 require('./render-activity.cjs')();
 const esc=type.esc;
-const panel=(id,alt,width='100%')=>`<img src="assets/profile/${id}.svg" width="${width}" alt="${esc(alt)}">`;
+// A content version also invalidates GitHub's cached image when art changes.
+const panel=(id,alt,width='100%')=>{
+  const version=createHash('sha256').update(fs.readFileSync(path.join(out,id+'.svg'))).digest('hex').slice(0,12);
+  return `<img src="assets/profile/${id}.svg?v=${version}" width="${width}" alt="${esc(alt)}">`;
+};
 const linked=(id,alt,url,width='100%')=>`<a href="${esc(url)}">${panel(id,alt,width)}</a>`;
 const row=cards=>'<p>\n'+cards.join('\n')+'\n</p>';
 const url=p=>'https://github.com/SOMYA6269/'+p.repo;
