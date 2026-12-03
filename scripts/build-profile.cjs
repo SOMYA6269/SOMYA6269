@@ -5,7 +5,7 @@ const type = require('./svg-type.cjs');
 const content = require('./profile-content.json');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'assets/profile');
-const C = {bg:'#0C0E12',panel:'#111419',raised:'#191D24',line:'#282E37',ink:'#EAE7E1',muted:'#A5ABB5',dim:'#858D99',orange:'#F26A21',light:'#FF8A3D',deep:'#D94F0B'};
+const C = {bg:'#111622',panel:'#192131',raised:'#232E42',line:'#344159',ink:'#F4F1EA',muted:'#B8C3D4',dim:'#94A3BA',orange:'#F26A21',light:'#FF8A3D',deep:'#D94F0B'};
 const text = type.text;
 const label = (x,y,s,size=10,fill=C.dim) => text(x,y,s,size,fill,{spacing:1.2});
 const lines = (x,y,a,size=14,gap=21,fill=C.muted,opts={}) => a.map((s,i)=>text(x,y+i*gap,s,size,fill,opts)).join('');
@@ -41,7 +41,7 @@ const responsive=(desktop,compact)=>`<g class="desktop">${desktop}</g><g class="
 function save(id,w,h,title,desc,body,extra='') {
   const defs=type.definitions()+[...rasters.values()].map(r=>r.svg).join('');
   rasters.clear();
-  const common=`<style>${require('./studio-motion.cjs')}@keyframes trace{to{stroke-dashoffset:-96}}@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}.trace{animation:trace 14s linear infinite}.signal{animation:breathe 5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.trace,.signal{animation:none}}.compact{display:none}@media(max-width:600px){.desktop{display:none}.compact{display:inline}}</style><radialGradient id="glow"><stop stop-color="${C.orange}" stop-opacity=".1"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient><linearGradient id="fade" x2="0" y2="1"><stop offset=".6" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".9"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.line}" stroke-width=".5" stroke-opacity=".5"/></pattern>`;
+  const common=`<linearGradient id="surface" x2="1" y2="1"><stop stop-color="#20293B"/><stop offset="1" stop-color="#111622"/></linearGradient><radialGradient id="blueLight"><stop stop-color="#4087EF" stop-opacity=".22"/><stop offset="1" stop-color="#4087EF" stop-opacity="0"/></radialGradient><linearGradient id="edge"><stop stop-color="#F26A21"/><stop offset=".5" stop-color="#614B83"/><stop offset="1" stop-color="#448BDA"/></linearGradient><style>${require('./studio-motion.cjs')}@keyframes trace{to{stroke-dashoffset:-96}}@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}.trace{animation:trace 14s linear infinite}.signal{animation:breathe 5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.trace,.signal{animation:none}}.compact{display:none}@media(max-width:600px){.desktop{display:none}.compact{display:inline}}</style><radialGradient id="glow"><stop stop-color="${C.orange}" stop-opacity=".1"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient><linearGradient id="fade" x2="0" y2="1"><stop offset=".6" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".9"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.line}" stroke-width=".5" stroke-opacity=".5"/></pattern>`;
   fs.writeFileSync(path.join(out,id+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc"><title id="title">${type.esc(title)}</title><desc id="desc">${type.esc(desc)}</desc><defs>${common}${defs}${extra}</defs>${body}</svg>\n`);
 }
 fs.mkdirSync(out,{recursive:true});
@@ -74,9 +74,7 @@ ${panel('field-note','From an idea to something you can use. An original Somya m
 
 ${panel('technology-heading','03 / Technology — The working toolkit.')}
 
-${panel('development','Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic technology marks in brand colors.')}
-
-${row([panel('backend','Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.','400'),panel('tools','Tools — Git, GitHub, VS Code and Figma.','400')])}
+${panel('toolkit','The working toolkit — Android, Kotlin, Java, React, Next.js, TypeScript, JavaScript; Node.js, Express, Firebase, MongoDB, REST APIs; Git, GitHub, VS Code and Figma.')}
 
 ${panel('workshop',"Somya's workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.")}
 
@@ -92,7 +90,7 @@ ${panel('shipping-ledger','Shipping ledger — Vayli for Windows, Arrow Maze and
 
 ${panel('footer','Keep building. Keep shipping. Building useful software at Modi Studio.')}
 
-<p><sub><a href="${L.studio}">Studio</a> · <a href="${L.vayli}">Vayli</a> · <a href="${L.github}">GitHub</a> · <a href="${L.linkedin}">LinkedIn</a> · <a href="${L.youtube}">YouTube</a> · <a href="${L.instagram}">Instagram</a></sub></p>
+${row(['studio','vayli','github','linkedin','youtube','instagram'].map(id=>linked('connect-'+id,id==='studio'?'Modi Studio':id[0].toUpperCase()+id.slice(1),L[id],'132')))}
 
 <details>
 <summary>Portfolio details &amp; links</summary>

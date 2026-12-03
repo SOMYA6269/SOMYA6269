@@ -5,22 +5,22 @@ module.exports=function renderActivity(){
   const data=JSON.parse(fs.readFileSync(path.join(root,'assets/stats/activity.json'),'utf8'));
   const days=data.weeks.flatMap(w=>w.contributionDays);
   if(!days.length||days.some(d=>!Number.isInteger(d.contributionCount)||d.contributionCount<0)||new Set(days.map(d=>d.date)).size!==days.length||days.reduce((s,d)=>s+d.contributionCount,0)!==data.totalContributions)throw Error('Invalid contribution snapshot');
-  const C={bg:'#0C0E12',line:'#282E37',ink:'#EAE7E1',muted:'#A5ABB5',dim:'#858D99',accent:'#F26A21'};
+  const C={bg:'#111622',line:'#344159',ink:'#F4F1EA',muted:'#B8C3D4',dim:'#94A3BA',accent:'#F26A21'};
   const t=(x,y,s,size=14,fill=C.ink)=>type.text(x,y,s,size,fill);
   const active=days.filter(d=>d.contributionCount>0).length;
   const range=data.from.slice(0,10)+' → '+data.to.slice(0,10);
   let desktop=t(24,25,'07 / THE ACTIVITY LANDSCAPE',10,C.accent)+t(24,58,'A year of building, day by day.',23);
   desktop+=t(24,84,range,9,C.dim);
   desktop+=t(594,28,String(data.totalContributions),25)+t(640,28,'contributions',10,C.muted)+t(594,51,active+' active days',11,C.muted)+t(594,72,'Updated '+data.updatedOn+' UTC',9,C.dim);
-  const colors=['#151B22','#50311F','#8C4724','#C45C28','#F26A21'];
+  const colors=['#20375A','#805030','#B36A37','#E88C43','#FFBB65'];
   data.weeks.forEach((week,wi)=>week.contributionDays.forEach(d=>{
     const x=115+wi*12-d.weekday*12,y=151+wi*3.5+d.weekday*6;
     const height=d.contributionCount?Math.min(48,8+Math.log2(d.contributionCount+1)*10):0;
     const color=colors[Math.min(4,['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'].indexOf(d.contributionLevel))]||colors[0];
     const top=`${x},${y-height} ${x+10},${y+5-height} ${x},${y+10-height} ${x-10},${y+5-height}`;
     desktop+='<g><title>'+type.esc(d.date+': '+d.contributionCount+' contributions')+'</title>';
-    if(height)desktop+='<path d="M'+x+' '+(y+10-height)+'l10-5v'+height+'l-10 5z" fill="#9B4724"/><path d="M'+x+' '+(y+10-height)+'l-10-5v'+height+'l10 5z" fill="#5B2D1A"/>';
-    desktop+='<polygon points="'+top+'" fill="'+color+'" stroke="#30333A" stroke-width=".4"/></g>';
+    if(height)desktop+='<path d="M'+x+' '+(y+10-height)+'l10-5v'+height+'l-10 5z" fill="#BB6A36"/><path d="M'+x+' '+(y+10-height)+'l-10-5v'+height+'l10 5z" fill="#744730"/>';
+    desktop+='<polygon points="'+top+'" fill="'+color+'" stroke="#42618B" stroke-width=".4"/></g>';
   }));
   desktop+=t(24,123,'OLDER',8,C.dim)+t(690,394,'RECENT',8,C.dim)+t(24,410,'ONE TILE = ONE DAY / HEIGHT = LOG-SCALED DAILY CONTRIBUTIONS',8,C.dim);
   const months=new Map();for(const d of days){const k=d.date.slice(0,7);months.set(k,(months.get(k)||0)+d.contributionCount);}
