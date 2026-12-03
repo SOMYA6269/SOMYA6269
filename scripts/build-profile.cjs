@@ -49,10 +49,17 @@ fs.mkdirSync(out,{recursive:true});
 require('./profile-panels.cjs')({C,content,text,label,lines,rect,rule,arrow,image,mark,icon,responsive,save,width:type.width});
 require('./render-activity.cjs')();
 const esc=type.esc;
-// A content version also invalidates GitHub's cached image when art changes.
+// New filenames avoid stale raw-image caches, including caches ignoring queries.
+const publishedDir=path.join(out,'published');
+fs.mkdirSync(publishedDir,{recursive:true});
+const publishedFiles=new Set();
 const panel=(id,alt,width='100%')=>{
-  const version=createHash('sha256').update(fs.readFileSync(path.join(out,id+'.svg'))).digest('hex').slice(0,12);
-  return `<img src="assets/profile/${id}.svg?v=${version}" width="${width}" alt="${esc(alt)}">`;
+  const bytes=fs.readFileSync(path.join(out,id+'.svg'));
+  const version=createHash('sha256').update(bytes).digest('hex').slice(0,12);
+  const file=id+'-'+version+'.svg';
+  fs.writeFileSync(path.join(publishedDir,file),bytes);
+  publishedFiles.add(file);
+  return `<img src="assets/profile/published/${file}" width="${width}" alt="${esc(alt)}">`;
 };
 const linked=(id,alt,url,width='100%')=>`<a href="${esc(url)}">${panel(id,alt,width)}</a>`;
 const row=cards=>'<p>\n'+cards.join('\n')+'\n</p>';
@@ -130,4 +137,8 @@ ${content.story}
 </details>
 `;
 fs.writeFileSync(path.join(root,'README.md'),readme);
+// Only retire our own content-addressed exports, inside this dedicated directory.
+for(const file of fs.readdirSync(publishedDir)){
+  if(/^[a-z0-9-]+-[a-f0-9]{12}\.svg$/.test(file)&&!publishedFiles.has(file))fs.unlinkSync(path.join(publishedDir,file));
+}
 console.log('Built compact static portfolio.');
