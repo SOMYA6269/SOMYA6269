@@ -64,13 +64,18 @@ ${linked('vayli','Vayli — flagship Windows desktop utility. '+content.vayli.de
 
 ${row(content.games.map(g=>linked(g.id,g.name+'. '+g.category+'. '+g.description+' Open Google Play.',g.url,'400')))}
 
-${panel('selected-heading','02 / Selected Work — Built with purpose.')}
-
-${row(content.projects.slice(0,2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
-
-${row(content.projects.slice(2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
-
 ${panel('field-note','From an idea to something you can use. An original Somya mascot carries a conceptual software parcel.')}
+
+${panel('process','02 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
+
+<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
+
+${panel('workshop-switch','Somya’s workshop light switch — use the disclosure below to open the studio.')}
+
+<details>
+<summary><strong>↓ Pull the cord — studio light switch</strong></summary>
+
+${panel('workshop',"Somya's workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.")}
 
 ${panel('technology-heading','03 / Technology — The working toolkit.')}
 
@@ -78,11 +83,15 @@ ${panel('development','Development — Android, Kotlin, Java, React, Next.js, Ty
 
 ${row([panel('backend','Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.','400'),panel('tools','Tools — Git, GitHub, VS Code and Figma.','400')])}
 
-${panel('workshop',"Somya's workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.")}
+${panel('tool-connections','Tools connected to actual work: Android games, React websites, Node.js and MongoDB APIs.')}
 
-${panel('process','05 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
+</details>
 
-<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
+${panel('selected-heading','04 / Selected Work — Built with purpose.')}
+
+${row(content.projects.slice(0,2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
+
+${row(content.projects.slice(2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
 
 ${panel('shipping-ledger','Shipping ledger — Vayli for Windows, Arrow Maze and Draw Shapes for Android. Availability snapshot, with no invented release dates.')}
 

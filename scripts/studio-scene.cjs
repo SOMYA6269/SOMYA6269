@@ -27,6 +27,7 @@ module.exports = ({C,content,text,label,rect,rule,image,mark,responsive,save}) =
   let terminal=rect(514,24,186,58,C.panel,7,C.line)+label(526,40,'STUDIO / DEVELOPMENT LOOP',7.5);
   terminal+=wrap('build-phase',text(526,62,'> build → package',10,C.muted));
   terminal+=wrap('ship-phase',text(526,62,'✓ ready to ship',10,C.light));
+  terminal+='<rect class="terminal-cursor" x="652" y="53" width="2" height="10" fill="'+C.orange+'"/>';
   body+=wrap('workspace-window',terminal);
   body+=rect(779,52,59,30,C.raised,6,C.line)+label(791,72,'.EXE',10,C.muted);
   body+=rect(504,245,58,30,C.raised,6,C.line)+label(516,265,'.APK',10,C.muted);

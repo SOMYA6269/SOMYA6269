@@ -9,7 +9,7 @@ module.exports=function renderActivity(){
   const t=(x,y,s,size=14,fill=C.ink)=>type.text(x,y,s,size,fill);
   const active=days.filter(d=>d.contributionCount>0).length;
   const range=data.from.slice(0,10)+' → '+data.to.slice(0,10);
-  let desktop=t(24,25,'07 / THE ACTIVITY LANDSCAPE',10,C.accent)+t(24,58,'A year of building, day by day.',23);
+  let desktop=t(24,25,'06 / THE ACTIVITY LANDSCAPE',10,C.accent)+t(24,58,'A year of building, day by day.',23);
   desktop+=t(24,84,range,9,C.dim);
   desktop+=t(594,28,String(data.totalContributions),25)+t(640,28,'contributions',10,C.muted)+t(594,51,active+' active days',11,C.muted)+t(594,72,'Updated '+data.updatedOn+' UTC',9,C.dim);
   const colors=['#151B22','#50311F','#8C4724','#C45C28','#F26A21'];
@@ -24,7 +24,7 @@ module.exports=function renderActivity(){
   }));
   desktop+=t(24,123,'OLDER',8,C.dim)+t(690,394,'RECENT',8,C.dim)+t(24,410,'ONE TILE = ONE DAY / HEIGHT = LOG-SCALED DAILY CONTRIBUTIONS',8,C.dim);
   const months=new Map();for(const d of days){const k=d.date.slice(0,7);months.set(k,(months.get(k)||0)+d.contributionCount);}
-  const max=Math.max(1,...months.values());let mobile=t(24,28,'07 / THE ACTIVITY LANDSCAPE',21,C.accent)+t(24,74,'A year of building.',35);
+  const max=Math.max(1,...months.values());let mobile=t(24,28,'06 / THE ACTIVITY LANDSCAPE',21,C.accent)+t(24,74,'A year of building.',35);
   mobile+=t(24,124,data.totalContributions+' contributions',34)+t(24,159,active+' active days · GitHub calendar',26,C.muted);
   mobile+=t(24,190,range,21,C.dim);
   let i=0;for(const [key,count]of months){const x=30+i*61,h=count?Math.max(3,count/max*125):2;mobile+='<rect x="'+x+'" y="'+(340-h)+'" width="35" height="'+h+'" rx="3" fill="'+(count?C.accent:'#252B35')+'"/>';mobile+=t(x-2,369,key.slice(5),21,C.muted);if(count)mobile+=t(x,332-h,String(count),22,C.muted);i++;}

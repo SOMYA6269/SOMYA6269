@@ -12,19 +12,18 @@
 <a href="https://play.google.com/store/apps/details?id=com.modistudio.drawshapes"><img src="assets/profile/draw-shapes.svg" width="400" alt="Draw Shapes. ANDROID / DRAWING. Guided shape tracing and drawing challenges for creativity, shape recognition and accuracy. Open Google Play."></a>
 </p>
 
-<img src="assets/profile/selected-heading.svg" width="100%" alt="02 / Selected Work — Built with purpose.">
-
-<p>
-<a href="https://github.com/SOMYA6269/House-Of-Shades"><img src="assets/profile/house-of-shades.svg" width="400" alt="House of Shades. A tattoo studio website with artist profiles, a work gallery and a booking interface. React · JavaScript. View project."></a>
-<a href="https://github.com/SOMYA6269/statebackend"><img src="assets/profile/prime-properties.svg" width="400" alt="Prime Properties API. A real estate backend for property listings, filtering and management. Node.js · Express · MongoDB. View project."></a>
-</p>
-
-<p>
-<a href="https://github.com/SOMYA6269/HotelLaganPalace"><img src="assets/profile/hotel-lagan-palace.svg" width="400" alt="Hotel Lagan Palace. A hotel website presenting accommodations and property imagery. React · TypeScript. View project."></a>
-<a href="https://github.com/SOMYA6269/Sports-Planning-Assistant"><img src="assets/profile/scorehub-live.svg" width="400" alt="ScoreHub Live. A sports scoring application with live match updates and a match management dashboard. TypeScript · Node.js · Socket.IO. View project."></a>
-</p>
-
 <img src="assets/profile/field-note.svg" width="100%" alt="From an idea to something you can use. An original Somya mascot carries a conceptual software parcel.">
+
+<img src="assets/profile/process.svg" width="100%" alt="02 / From Idea to Release — Idea → Design → Build → Test → Ship.">
+
+<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
+
+<img src="assets/profile/workshop-switch.svg" width="100%" alt="Somya’s workshop light switch — use the disclosure below to open the studio.">
+
+<details>
+<summary><strong>↓ Pull the cord — studio light switch</strong></summary>
+
+<img src="assets/profile/workshop.svg" width="100%" alt="Somya&apos;s workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.">
 
 <img src="assets/profile/technology-heading.svg" width="100%" alt="03 / Technology — The working toolkit.">
 
@@ -35,11 +34,21 @@
 <img src="assets/profile/tools.svg" width="400" alt="Tools — Git, GitHub, VS Code and Figma.">
 </p>
 
-<img src="assets/profile/workshop.svg" width="100%" alt="Somya&apos;s workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.">
+<img src="assets/profile/tool-connections.svg" width="100%" alt="Tools connected to actual work: Android games, React websites, Node.js and MongoDB APIs.">
 
-<img src="assets/profile/process.svg" width="100%" alt="05 / From Idea to Release — Idea → Design → Build → Test → Ship.">
+</details>
 
-<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
+<img src="assets/profile/selected-heading.svg" width="100%" alt="04 / Selected Work — Built with purpose.">
+
+<p>
+<a href="https://github.com/SOMYA6269/House-Of-Shades"><img src="assets/profile/house-of-shades.svg" width="400" alt="House of Shades. A tattoo studio website with artist profiles, a work gallery and a booking interface. React · JavaScript. View project."></a>
+<a href="https://github.com/SOMYA6269/statebackend"><img src="assets/profile/prime-properties.svg" width="400" alt="Prime Properties API. A real estate backend for property listings, filtering and management. Node.js · Express · MongoDB. View project."></a>
+</p>
+
+<p>
+<a href="https://github.com/SOMYA6269/HotelLaganPalace"><img src="assets/profile/hotel-lagan-palace.svg" width="400" alt="Hotel Lagan Palace. A hotel website presenting accommodations and property imagery. React · TypeScript. View project."></a>
+<a href="https://github.com/SOMYA6269/Sports-Planning-Assistant"><img src="assets/profile/scorehub-live.svg" width="400" alt="ScoreHub Live. A sports scoring application with live match updates and a match management dashboard. TypeScript · Node.js · Socket.IO. View project."></a>
+</p>
 
 <img src="assets/profile/shipping-ledger.svg" width="100%" alt="Shipping ledger — Vayli for Windows, Arrow Maze and Draw Shapes for Android. Availability snapshot, with no invented release dates.">
 
