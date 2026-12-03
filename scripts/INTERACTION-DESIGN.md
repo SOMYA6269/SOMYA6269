@@ -4,7 +4,7 @@ The accepted near-black / warm-white / orange identity, outlined Inter typograph
 
 The reading sequence is identity → products → workflow → workshop/workbench → selected work → shipping/activity → closing scene. Section numbers run 01–07. Flat scene transitions and an open production line sit between the retained product/project boxes. The main visual moment is one illuminated workstation containing both the character/products and the entire working toolkit.
 
-The hero says **Hi, I’m Somya Modi**, with a substantially larger amber name, warm-white supporting copy and the unmodified original professional photograph. The photo uses an SVG mask to fade into the background; no facial editing or new raster generation is involved. The existing custom typing atlas moves into the workshop, where its laptop and desk belong naturally.
+The hero says **Hi, I’m Somya Modi**, with a substantially larger amber name and warm-white supporting copy. At the owner's latest request, the hero uses the existing custom Ghibli-inspired editorial portrait (`assets/illustrations/somya-editorial.webp`) in the same position and fade mask. The original photograph remains preserved; no new raster generation is involved. The existing custom typing atlas stays in the workshop, where its laptop and desk belong naturally.
 
 ## Actual interaction and motion
 
