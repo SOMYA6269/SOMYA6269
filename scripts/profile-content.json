@@ -1,0 +1,120 @@
+{
+  "name": "Somya Modi",
+  "studio": "Modi Studio",
+  "role": "Founder · Product Builder / Software Developer",
+  "positioning": "I build and ship useful software for Windows, Android and the web.",
+  "links": {
+    "studio": "https://modistudio.online",
+    "vayli": "https://vayli.in",
+    "github": "https://github.com/SOMYA6269",
+    "linkedin": "https://www.linkedin.com/company/138694433/",
+    "youtube": "https://www.youtube.com/@vayli.in1",
+    "instagram": "https://www.instagram.com/modistudi0/"
+  },
+  "vayli": {
+    "description": "A useful workspace for the Windows notch.",
+    "features": "Clipboard · Calendar · File shelf · System",
+    "detail": "Clipboard history, calendar, a file shelf, system information, timers and music controls, one hover away."
+  },
+  "games": [
+    {
+      "id": "arrow-maze",
+      "name": "Arrow Maze",
+      "category": "ANDROID / PUZZLE",
+      "icon": "arrow-maze.webp",
+      "description": "Directional maze puzzles. Plan each move to clear the arrows' escape paths.",
+      "desktopLines": [
+        "Directional maze puzzles.",
+        "Plan each move. Clear the path."
+      ],
+      "url": "https://play.google.com/store/apps/details?id=com.modistudio.arrowmaze",
+      "about": "https://modistudio.online/games/arrow-maze"
+    },
+    {
+      "id": "draw-shapes",
+      "name": "Draw Shapes",
+      "category": "ANDROID / DRAWING",
+      "icon": "draw-shapes.webp",
+      "description": "Guided shape tracing and drawing challenges for creativity, shape recognition and accuracy.",
+      "desktopLines": [
+        "Guided shape tracing.",
+        "A little play. A little discovery."
+      ],
+      "url": "https://play.google.com/store/apps/details?id=com.modistudio.drawshapes",
+      "about": "https://modistudio.online/games/draw-shapes"
+    }
+  ],
+  "projects": [
+    {
+      "id": "house-of-shades",
+      "name": "House of Shades",
+      "category": "WEB / STUDIO EXPERIENCE",
+      "description": "A tattoo studio website with artist profiles, a work gallery and a booking interface.",
+      "desktopLines": [
+        "A tattoo studio website with artist",
+        "profiles, a gallery and booking."
+      ],
+      "tech": "React · JavaScript",
+      "repo": "House-Of-Shades"
+    },
+    {
+      "id": "prime-properties",
+      "name": "Prime Properties API",
+      "category": "BACKEND / REAL ESTATE",
+      "description": "A real estate backend for property listings, filtering and management.",
+      "desktopLines": [
+        "A real estate backend for property",
+        "listings, filtering and management."
+      ],
+      "tech": "Node.js · Express · MongoDB",
+      "repo": "statebackend"
+    },
+    {
+      "id": "hotel-lagan-palace",
+      "name": "Hotel Lagan Palace",
+      "category": "WEB / HOSPITALITY",
+      "description": "A hotel website presenting accommodations and property imagery.",
+      "desktopLines": [
+        "A hotel website presenting",
+        "accommodations and property imagery."
+      ],
+      "tech": "React · TypeScript",
+      "repo": "HotelLaganPalace"
+    },
+    {
+      "id": "scorehub-live",
+      "name": "ScoreHub Live",
+      "category": "WEB / LIVE SPORTS",
+      "description": "A sports scoring application with live match updates and a match management dashboard.",
+      "desktopLines": [
+        "Live match updates and a dashboard",
+        "for managing teams and match events."
+      ],
+      "tech": "TypeScript · Node.js · Socket.IO",
+      "repo": "Sports-Planning-Assistant"
+    }
+  ],
+  "stack": [
+    {
+      "label": "DEVELOPMENT",
+      "lines": [
+        "Android · Kotlin · Java · React · Next.js",
+        "TypeScript · JavaScript"
+      ]
+    },
+    {
+      "label": "BACKEND & SERVICES",
+      "lines": [
+        "Node.js · Express · Firebase · MongoDB",
+        "REST APIs"
+      ]
+    },
+    {
+      "label": "TOOLS",
+      "lines": [
+        "Git · GitHub · VS Code · Figma"
+      ]
+    }
+  ],
+  "story": "Modi Studio is my independent software studio, where I take product ideas from concept to launch — combining product thinking, UI/UX, development, testing, optimization and iteration."
+}

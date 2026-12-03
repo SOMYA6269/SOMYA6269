@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="112" viewBox="0 0 600 112" role="img" aria-labelledby="title desc">
+<title id="title">02 / Selected Work — Built with purpose.</title><desc id="desc">Selected public GitHub projects.</desc>
+<defs><radialGradient id="warm"><stop stop-color="#FF6A00" stop-opacity=".16"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></radialGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#0B0F1A" stop-opacity="0"/><stop offset="1" stop-color="#0B0F1A" stop-opacity=".94"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#293241" stroke-opacity=".38"/></pattern></defs>
+<g font-family="Segoe UI,Arial,sans-serif"><rect x="0" y="0" width="600" height="112" rx="14" fill="#0B0F1A" stroke="none"/><text x="24" y="29" fill="#FF6A00" font-size="19" font-family="Consolas,monospace" letter-spacing="1.8">02 / SELECTED WORK</text><text x="24" y="80" fill="#F3EFE7" font-size="40" font-family="Georgia,serif">Built with purpose.</text></g>
+</svg>
