@@ -34,7 +34,7 @@ module.exports=function renderActivity(){
   mobile+=t(24,404,'MONTHLY TOTALS / UPDATED '+data.updatedOn,21,C.dim);
   const desc=`${data.login}: ${data.totalContributions} GitHub calendar contributions across ${active} active days, ${range}. One desktop tile represents one day; height is log-scaled. Phone layout shows exact monthly totals. Snapshot updated ${data.updatedOn} UTC. These are contributions, not a count of commits or shipped features.`;
   const glyphs=type.definitions();
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img" aria-labelledby="title desc"><title id="title">Somya's activity landscape</title><desc id="desc">${type.esc(desc)}</desc><defs>${glyphs}<style>.phone{display:none}@media(max-width:600px){.desk{display:none}.phone{display:inline}}</style></defs><rect width="860" height="430" rx="12" fill="${C.bg}"/><g class="desk">${desktop}</g><g class="phone">${mobile}</g></svg>\n`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img" aria-labelledby="title desc"><title id="title">Somya's activity landscape</title><desc id="desc">${type.esc(desc)}</desc><defs>${glyphs}<style>.phone{display:none}@media(max-width:600px){.desk{display:none}.phone{display:inline}}</style></defs><rect width="860" height="430" rx="12" fill="${C.bg}" stroke="${C.line}" stroke-width="1"/><g class="desk">${desktop}</g><g class="phone">${mobile}</g></svg>\n`;
   fs.writeFileSync(path.join(root,'assets/stats/activity.svg'),svg);
   // New visual edition; keep the legacy URL available for existing links.
   fs.writeFileSync(path.join(root,'assets/stats/activity-studio.svg'),svg);

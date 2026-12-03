@@ -18,6 +18,7 @@ module.exports = k => {
   b+='<g class="product-ui">'+responsive(image('vayli-ui.webp',369,66,455,215),image('vayli-ui.webp',430,108,400,189))+'</g>';
   b+='<g class="product-hint">'+responsive(label(370,316,'EVERYDAY TOOLS / ONE FOCUSED WORKSPACE',8),label(432,325,'WINDOWS / DESKTOP UTILITY',16))+'</g>';
   b+='<path class="product-signal" d="M370 298h452" fill="none" stroke="'+C.orange+'" stroke-width="1.2" stroke-dasharray="24 428"/>';
+  b+='<circle class="signal" cx="831" cy="22" r="2" fill="'+C.orange+'"/>';
   save('vayli',860,340,'Vayli — flagship Windows utility',content.vayli.description+' '+content.vayli.detail,b);
 
   // Different game identities: directional board versus a drawing canvas.
@@ -28,6 +29,7 @@ module.exports = k => {
     b+=i?'<circle class="draw-pen" r="2.3" fill="'+C.ink+'"/>':'<circle class="maze-cursor" r="3" fill="'+C.light+'"/>';
     b+=lines(20,105,i?['Guided shape tracing.','Drawing, with a little play.']:['Directional maze puzzles.','Plan the order. Clear the path.'],13,22);
     b+=text(20,189,'GOOGLE PLAY',10.5,C.ink,{weight:600})+arrow(122,185,11);
+    b+='<circle class="signal" cx="379" cy="26" r="2" fill="'+C.orange+'"/>';
     save(g.id,400,226,g.name,g.description+' Android. Open Google Play.',b);
   });
   heading('selected-heading','05','SELECTED WORK','Built with purpose.');
@@ -54,5 +56,5 @@ module.exports = k => {
   b+=responsive(label(24,193,'AVAILABILITY CHECKED / '+checked,8),label(24,202,'AVAILABILITY SNAPSHOT / '+checked,17));
   save('shipping-ledger',860,206,'Shipping ledger','Vayli for Windows; Arrow Maze and Draw Shapes for Android. Availability checked '+availability.checkedOn+'. Product index ordered by focus, not a claim about release dates.',b);
 
-  require('./render-ending.cjs')(k);
+  require('./render-closing.cjs')(k);
 };

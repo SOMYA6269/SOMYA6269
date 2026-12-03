@@ -14,9 +14,9 @@ module.exports=({C,text,label,rect,rule,image,icon,responsive,save})=>{
  scene+='<path d="M24 322H836l-40 17H65z" fill="'+C.panel+'" stroke="'+C.line+'"/><path class="bench-signal" d="M42 330H815" fill="none" stroke="'+C.orange+'" stroke-width="1" stroke-dasharray="18 755"/>';
  b+='<g class="bench-scene">'+scene+'</g>';
  b+=responsive(label(24,371,'04 / THE WORKBENCH',9,C.orange)+text(24,399,'Everything I use to turn an idea into something shippable.',16,C.ink),label(24,372,'04 / THE WORKBENCH',21,C.orange)+text(24,407,'Everything I use to make an idea shippable.',28,C.ink));
- const groups=[{title:'BUILD',items:[['android','Android'],['kotlin','Kotlin'],['java','Java'],['react','React'],['nextjs','Next.js'],['typescript','TypeScript'],['javascript','JavaScript']]},{title:'BACKEND',items:[['nodejs','Node.js'],['express','Express'],['firebase','Firebase'],['mongodb','MongoDB'],[null,'REST APIs']]},{title:'STUDIO',items:[['git','Git'],['github','GitHub'],['vscode','VS Code'],['figma','Figma']]}];
+ const groups=[{title:'BUILD / NATIVE + WEB',items:[['android','Android'],['kotlin','Kotlin'],['java','Java'],['react','React'],['nextjs','Next.js'],['typescript','TypeScript'],['javascript','JavaScript']]},{title:'BACKEND / SERVICES',items:[['nodejs','Node.js'],['express','Express'],['firebase','Firebase'],['mongodb','MongoDB'],[null,'REST APIs']]},{title:'TOOLS / STUDIO DESK',items:[['git','Git'],['github','GitHub'],['vscode','VS Code'],['figma','Figma']]}];
  groups.forEach((g,gi)=>{
-  const x=24+gi*281;b+=responsive(label(x,438,g.title,10,C.orange),label(x,443,g.title,22,C.orange))+rule(x,451,247);
+  const x=24+gi*281;b+=responsive(label(x,438,g.title,10,C.orange),label(x,443,g.title,17.5,C.orange))+rule(x,451,247);
   let rack=responsive('<path d="M'+(x+9)+' 465v177" stroke="'+C.line+'"/>','<path d="M'+(x+9)+' 465v230" stroke="'+C.line+'"/>');
   g.items.forEach(([id,name],i)=>{
    const row=(y,size)=>'<circle cx="'+(x+9)+'" cy="'+(y+3)+'" r="1.5" fill="'+C.orange+'"/>'+(id?icon(id,x+24,y-8,size>20?24:19):'<path d="M'+(x+25)+' '+(y-1)+'h17m-13 7h9" stroke="'+C.muted+'"/>')+text(x+56,y+9,name,size,C.ink);

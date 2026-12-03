@@ -54,8 +54,10 @@
 @keyframes shipSuccess{0%,77%{opacity:.2;stroke-dashoffset:22}84%,100%{opacity:1;stroke-dashoffset:0}}
 @keyframes packageFold{0%,20%{stroke-dashoffset:180}65%,100%{stroke-dashoffset:0}}
 @keyframes benchGlow{0%,6%{opacity:0;transform:scale(.8)}20%,96%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
+@keyframes studioLampSwing{0%,20%,100%{transform:rotate(0)}7%{transform:rotate(.8deg)}12%{transform:rotate(-.4deg)}}
 .bench-cord{animation:benchPull 18s ease infinite}
 .workshop-glow,.lamp-bulb{animation:benchLight 18s ease infinite}
+.lamp-bulb{transform-origin:541px 0;animation:benchLight 18s ease infinite,studioLampSwing 18s ease-in-out infinite}
 .workshop-glow{transform-origin:541px 80px;animation:benchGlow 18s ease infinite}
 .bench-scene{animation:benchReveal 18s ease infinite}
 .bench-tool{animation:benchTools 18s ease infinite}
