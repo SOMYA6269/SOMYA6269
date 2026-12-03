@@ -51,7 +51,7 @@
 @keyframes benchReveal{0%,8%{opacity:.4}18%,100%{opacity:1}}
 @keyframes benchTools{0%,12%{opacity:.4}22%,100%{opacity:1}}
 @keyframes benchSignal{to{stroke-dashoffset:-773}}
-@keyframes shipSuccess{0%,77%{opacity:.2;stroke-dashoffset:22}84%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes shipSuccess{0%,77%{opacity:0;stroke-dashoffset:22}84%,100%{opacity:1;stroke-dashoffset:0}}
 @keyframes packageFold{0%,20%{stroke-dashoffset:180}65%,100%{stroke-dashoffset:0}}
 @keyframes benchGlow{0%,6%{opacity:0;transform:scale(.8)}20%,96%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
 @keyframes studioLampSwing{0%,20%,100%{transform:rotate(0)}7%{transform:rotate(.8deg)}12%{transform:rotate(-.4deg)}}
@@ -65,10 +65,17 @@
 .bench-signal{animation:benchSignal 18s linear infinite}
 .ship-success{stroke-dasharray:22;animation:shipSuccess 15s ease infinite}
 .package-fold path{stroke-dasharray:180;animation:packageFold 12s ease infinite}
+@keyframes productionState{0%,19.99%{fill:#F26A21;stroke:#F26A21}20%,100%{fill:#A5ABB5;stroke:#A5ABB5}}
+@keyframes buildingStatus{0%,100%{opacity:.55}50%{opacity:1}}
+.production-state{fill:#A5ABB5;stroke:#A5ABB5;animation:productionState 15s steps(1,end) infinite}
+.production-state [data-text]{fill:inherit}.production-state .station-icon{stroke:inherit}
+.production-1{animation-delay:-12s}.production-2{animation-delay:-9s}.production-3{animation-delay:-6s}.production-4{animation-delay:-3s}
+.building-status{animation:buildingStatus 6s ease-in-out infinite}
 @keyframes stageActive{0%,18%{fill:#241A14;stroke:#F26A21}22%,100%{fill:#111419;stroke:#282E37}}
 .stage-card rect{animation:stageActive 15s ease infinite}
 .stage-1 rect{animation-delay:-12s}.stage-2 rect{animation-delay:-9s}.stage-3 rect{animation-delay:-6s}.stage-4 rect{animation-delay:-3s}
 @media(prefers-reduced-motion:reduce){.stage-card rect{animation:none!important}
+ .production-state,.building-status{animation:none!important;opacity:1}.production-4{fill:#F26A21;stroke:#F26A21}
  .bench-cord,.bench-scene,.bench-tool,.bench-signal,.ship-success,.package-fold path{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}
  .cord-pull,.lamp-bulb,.workshop-glow,.tool-ignite,.maze-cursor,.draw-pen,.product-signal,.shipped-stamp,.terminal-cursor{animation:none!important;opacity:1;transform:none}
  .maze-cursor{offset-distance:100%}.draw-pen{display:none}

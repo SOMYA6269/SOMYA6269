@@ -46,5 +46,21 @@
   "characters/somya-wave.webp": [
     420,
     420
+  ],
+  "illustrations/founder-system/hero.webp": [
+    700,
+    875
+  ],
+  "illustrations/founder-system/studio.webp": [
+    960,
+    640
+  ],
+  "illustrations/founder-system/ship.webp": [
+    700,
+    467
+  ],
+  "illustrations/founder-system/closing.webp": [
+    800,
+    533
   ]
 }

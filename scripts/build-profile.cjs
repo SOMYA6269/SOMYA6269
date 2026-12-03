@@ -76,12 +76,6 @@ ${linked('vayli','Vayli — flagship Windows desktop utility. '+content.vayli.de
 
 ${row(content.games.map(g=>linked(g.id,g.name+'. '+g.category+'. '+g.description+' Open Google Play.',g.url,'400')))}
 
-${panel('field-note','From an idea to something you can use. An original Somya mascot carries a conceptual software parcel.')}
-
-${panel('process','02 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
-
-<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
-
 <details open>
 <summary><strong>↓ The working studio — open / close</strong></summary>
 
@@ -91,11 +85,15 @@ ${panel('tool-connections','Tools connected to actual work: Android games, React
 
 </details>
 
+${panel('field-note','From an idea to something you can use. An original Somya mascot carries a conceptual software parcel.')}
+
+${panel('process','04 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
+
+<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
+
 ${panel('selected-heading','05 / Selected Work — Built with purpose.')}
 
-${row(content.projects.slice(0,2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
-
-${row(content.projects.slice(2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
+${content.projects.map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p))).join('\n\n')}
 
 ${panel('shipping-ledger','Shipping ledger — Vayli for Windows, Arrow Maze and Draw Shapes for Android. Availability snapshot, with no invented release dates.')}
 
@@ -103,14 +101,10 @@ ${panel('shipping-ledger','Shipping ledger — Vayli for Windows, Arrow Maze and
 
 <p><sub>Daily GitHub contribution counts · Log-scaled building heights · <a href="assets/stats/activity.json">Source data</a> · <a href="scripts/update-activity.cjs">Generator</a></sub></p>
 
-${panel('footer','Building useful software. Independent software studio focused on thoughtful products for Windows, Android and the web.')}
-
-${row(['studio','vayli','github','linkedin','youtube','instagram'].map(id=>linked('contact-'+id,id==='studio'?'Modi Studio':id[0].toUpperCase()+id.slice(1),L[id],'132')))}
-
-${panel('sign-off','Somya Modi — Founder · Modi Studio. Building useful software, one release at a time.')}
-
 <details>
 <summary>Portfolio details &amp; links</summary>
+
+<img src="assets/somya-modi.webp" width="64" alt="Somya Modi — original founder photograph">
 
 ### ${content.name}
 
@@ -129,8 +123,16 @@ ${content.stack.map(s=>`**${s.label}:** ${s.lines.join(' · ')}`).join('\n\n')}
 ${content.story}
 
 </details>
+
+${panel('footer','Building useful software. Independent software studio focused on thoughtful products for Windows, Android and the web.')}
+
+<p><sub><a href="${L.studio}">Studio</a> · <a href="${L.vayli}">Vayli</a> · <a href="${L.github}">GitHub</a> · <a href="${L.linkedin}">LinkedIn</a> · <a href="${L.youtube}">YouTube</a> · <a href="${L.instagram}">Instagram</a></sub></p>
+
+${panel('sign-off','Somya Modi — Founder · Modi Studio. Building useful software, thoughtfully shipped.')}
+
+
 `;
-fs.writeFileSync(path.join(root,'README.md'),readme);
+fs.writeFileSync(path.join(root,'README.md'),readme.trimEnd()+'\n');
 // Only retire our own content-addressed exports, inside this dedicated directory.
 for(const file of fs.readdirSync(publishedDir)){
   if(/^[a-z0-9-]+-[a-f0-9]{12}\.svg$/.test(file)&&!publishedFiles.has(file))fs.unlinkSync(path.join(publishedDir,file));

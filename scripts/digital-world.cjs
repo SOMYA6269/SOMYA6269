@@ -33,17 +33,14 @@ module.exports = k => {
     save(g.id,400,226,g.name,g.description+' Android. Open Google Play.',b);
   });
   heading('selected-heading','05','SELECTED WORK','Built with purpose.');
-  content.projects.forEach((p,i)=>{
-    b=rect(.5,.5,399,145,C.bg,10,C.line)+rule(20,135,360)+label(20,22,p.category,9)+text(20,55,p.name,19,C.ink,{weight:600})+text(20,83,p.cardDescription,13,C.muted)+text(20,118,p.tech,10.5,C.muted)+arrow(366,114,12);
-    const motifs=['M337 16h40v34h-40zM343 22h12v12h-12zM360 23h11m-11 6h11m-28 12h28','M344 49V20l13-6 13 6v29m-20-16h14m-14 7h14','M343 49V16h29v33m-23-26h6m5 0h6m-17 8h6m5 0h6m-17 8h6m5 0h6','M337 33h10l5-13 8 26 6-13h12'];
-    b+='<path d="'+motifs[i]+'" fill="none" stroke="'+C.orange+'" stroke-width=".8" opacity=".3"/>';
-    save(p.id,400,154,p.name,p.description+' '+p.tech+'. View project on GitHub.',b);
+  content.projects.forEach(p=>{
+    b=rule(24,118,812)+responsive(label(24,22,p.category,9)+text(24,58,p.name,20,C.ink,{weight:600})+text(24,91,p.cardDescription,13,C.muted)+text(510,58,p.tech,11,C.dim),label(24,23,p.category,17)+text(24,65,p.name,32,C.ink,{weight:600})+text(24,103,p.cardDescription,25,C.muted)+text(490,62,p.tech,18,C.dim))+arrow(812,91,13);
+    save(p.id,860,130,p.name,p.description+' '+p.tech+'. View project on GitHub.',b);
   });
-
-  b=bg(860,124)+rule(24,61,475);
-  b+=responsive(label(24,26,'FIELD NOTES / PRODUCT MODE',9,C.orange)+text(24,51,'From an idea to something you can use.',19,C.ink)+text(24,89,'Product thinking. Design. Development. Shipping.',12,C.muted),label(24,28,'FIELD NOTES / PRODUCT MODE',21,C.orange)+text(24,62,'From an idea to something you can use.',28,C.ink)+text(24,108,'THINK / DESIGN / BUILD / SHIP',23,C.muted));
-  b+=image('characters/somya-ship.webp',687,0,124,124);
-  save('field-note',860,124,'From an idea to something you can use.','A small original founder mascot carries a conceptual software parcel. Product thinking, design, development and shipping.',b);
+  b=bg(860,176)+image('illustrations/founder-system/ship.webp',614,8,222,148);
+  b+=responsive(label(24,26,'PRODUCT MODE / BUILD → TEST → SHIP',9,C.orange)+text(24,58,'From an idea to something you can use.',20,C.ink)+text(24,88,'Product thinking. Design. Development. Shipping.',12,C.muted),label(24,28,'PRODUCT MODE / BUILD → TEST → SHIP',19,C.orange)+text(24,68,'From an idea to something you can use.',28,C.ink)+text(24,106,'THINK / DESIGN / BUILD / SHIP',23,C.muted));
+  [['Vayli','vayli.png'],['Arrow Maze','arrow-maze.webp'],['Draw Shapes','draw-shapes.webp']].forEach(([n,f],i)=>{const x=24+i*178;b+=image(f,x,124,23,23)+responsive(text(x+32,141,n,12,C.muted),text(x+32,146,n,23,C.muted));});
+  save('field-note',860,176,'From an idea to something you can use.','A smaller consistent founder illustration checks a software parcel, with authentic Vayli, Arrow Maze and Draw Shapes icons. A build/test/ship metaphor, not a product screenshot or release feed.',b);
 
   require('./workshop-switch.cjs')(k);
   require('./render-workbench.cjs')(k);
@@ -56,5 +53,5 @@ module.exports = k => {
   b+=responsive(label(24,193,'AVAILABILITY CHECKED / '+checked,8),label(24,202,'AVAILABILITY SNAPSHOT / '+checked,17));
   save('shipping-ledger',860,206,'Shipping ledger','Vayli for Windows; Arrow Maze and Draw Shapes for Android. Availability checked '+availability.checkedOn+'. Product index ordered by focus, not a claim about release dates.',b);
 
-  require('./render-closing.cjs')(k);
+  require('./render-final-frame.cjs')(k);
 };
