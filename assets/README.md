@@ -9,9 +9,9 @@
 
 The compact system uses near-black `#0C0E12`, warm white, muted gray, `#F26A21`, `#FF8A3D` and `#D94F0B`. Inter is outlined into reusable SVG glyphs by [svg-type.cjs](../scripts/svg-type.cjs), so browsers do not substitute fonts. SVG titles/descriptions and README alt text retain the meaning; an expandable native-text portfolio provides selectable descriptions and links.
 
-Wide panels have self-contained SVG media queries that adjust text within the same aspect ratio when the image itself is narrow. They do not depend on page CSS, JavaScript, picture-element rewriting or GitHub theme scripts. Linked cards are direct `<a><img></a>` elements; two columns wrap naturally on phones. The hero keeps the original face, using only scaling, an editorial crop and a vector frame. A circular crop is also available as `profile/portrait-circle.svg`.
+Wide panels have self-contained SVG media queries that adjust text within the same aspect ratio when the image itself is narrow. They do not depend on page CSS, JavaScript, picture-element rewriting or GitHub theme scripts. Linked cards are direct `<a><img></a>` elements; two columns wrap naturally on phones. The hero illustration preserves the original likeness; the unmodified photograph remains available. A circular crop is also available as `profile/portrait-circle.svg`.
 
-Raster content is embedded once per SVG and reused through symbols. The optimized Vayli WebP is derived from the authentic PNG; the original remains unchanged. No fabricated screenshots, synthetic portrait, tracking pixels, statistics widgets, animation or external SVG requests are used.
+Raster content is embedded once per SVG and reused through symbols. The optimized Vayli WebP is derived from the authentic PNG; the original remains unchanged. No fabricated product screenshots, tracking pixels, statistics widgets or external SVG requests are used.
 
 ## Backup
 
@@ -47,3 +47,7 @@ Identity, founder positioning and the technology list are preserved from the own
 - Prime Properties API: `README.md` and `package.json` in [statebackend](https://github.com/SOMYA6269/statebackend).
 - ScoreHub Live: `README.md`, `package.json`, `models/` and `routes/` in [Sports-Planning-Assistant](https://github.com/SOMYA6269/Sports-Planning-Assistant); no individual-authorship or adoption claim is made.
 - Social links: [Vayli About](https://vayli.in/about/). YouTube `@vayli.in1` and Instagram `modistudi0` returned 200. LinkedIn returns 999 to automated requests; its existing studio URL is preserved.
+
+## Signature visual iteration
+
+The hero now uses an explicitly requested illustrated derivative generated with built-in image_gen. See [portrait provenance, prompt and references](illustrations/README.md). Technology marks retain their source colors, with dark-background contrast adaptations for black/white marks. Contextual project motifs and functional pipeline icons are original SVG details. Two restrained SVG CSS animations honor reduced-motion preferences. Earlier descriptions of a photographic hero, monochrome marks and unanimated visuals refer to the previous iteration.

@@ -26,7 +26,7 @@
 
 <img src="assets/profile/technology-heading.svg" width="100%" alt="03 / Technology — The working toolkit.">
 
-<img src="assets/profile/development.svg" width="100%" alt="Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic monochrome technology marks.">
+<img src="assets/profile/development.svg" width="100%" alt="Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic technology marks in brand colors.">
 
 <p>
 <img src="assets/profile/backend.svg" width="400" alt="Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.">

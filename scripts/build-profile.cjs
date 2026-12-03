@@ -31,14 +31,16 @@ const mark = (x,y,s=20) => {
 const icon = (id,x,y,s=22) => {
   const svg=fs.readFileSync(path.join(root,'assets/technology',id+'.svg'),'utf8');
   const vb=(svg.match(/viewBox="([^"]+)"/)||[])[1].split(/\s+/).map(Number);
-  const inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>')).replace(/fill="(?!none)[^"]*"/g,`fill="${C.muted}"`).replace(/stroke="(?!none)[^"]*"/g,`stroke="${C.muted}"`);
-  return `<g fill="${C.muted}" transform="translate(${x} ${y}) scale(${s/vb[2]})">${inner}</g>`;
+  let inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'));
+if(['github','nextjs'].includes(id)) inner=inner.replace(/fill="(?!none)[^"]*"/g,'fill="#EAE7E1"');
+  const colors={android:'#3DDC84',kotlin:'#A97BFF',java:'#EA7650',react:'#61DAFB',nextjs:'#EAE7E1',typescript:'#3178C6',javascript:'#F0DB4F',nodejs:'#5FA04E',express:'#D4D8DE',firebase:'#FFC400',mongodb:'#47A248',git:'#F05032',github:'#EAE7E1',vscode:'#23A9F2',figma:'#A259FF'};
+  return `<g fill="${colors[id]||C.muted}" transform="translate(${x} ${y}) scale(${s/vb[2]})">${inner}</g>`;
 };
 const responsive=(desktop,compact)=>`<g class="desktop">${desktop}</g><g class="compact">${compact}</g>`;
 function save(id,w,h,title,desc,body,extra='') {
   const defs=type.definitions()+[...rasters.values()].map(r=>r.svg).join('');
   rasters.clear();
-  const common=`<style>.compact{display:none}@media(max-width:600px){.desktop{display:none}.compact{display:inline}}</style><radialGradient id="glow"><stop stop-color="${C.orange}" stop-opacity=".1"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient><linearGradient id="fade" x2="0" y2="1"><stop offset=".6" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".9"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.line}" stroke-width=".5" stroke-opacity=".5"/></pattern>`;
+  const common=`<style>@keyframes trace{to{stroke-dashoffset:-96}}@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}.trace{animation:trace 14s linear infinite}.signal{animation:breathe 5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.trace,.signal{animation:none}}.compact{display:none}@media(max-width:600px){.desktop{display:none}.compact{display:inline}}</style><radialGradient id="glow"><stop stop-color="${C.orange}" stop-opacity=".1"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient><linearGradient id="fade" x2="0" y2="1"><stop offset=".6" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".9"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.line}" stroke-width=".5" stroke-opacity=".5"/></pattern>`;
   fs.writeFileSync(path.join(out,id+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc"><title id="title">${type.esc(title)}</title><desc id="desc">${type.esc(desc)}</desc><defs>${common}${defs}${extra}</defs>${body}</svg>\n`);
 }
 fs.mkdirSync(out,{recursive:true});
@@ -68,7 +70,7 @@ ${row(content.projects.slice(2).map(p=>linked(p.id,p.name+'. '+p.description+' '
 
 ${panel('technology-heading','03 / Technology — The working toolkit.')}
 
-${panel('development','Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic monochrome technology marks.')}
+${panel('development','Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic technology marks in brand colors.')}
 
 ${row([panel('backend','Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.','400'),panel('tools','Tools — Git, GitHub, VS Code and Figma.','400')])}
 

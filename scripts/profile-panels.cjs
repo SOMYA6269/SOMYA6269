@@ -9,10 +9,11 @@ module.exports = function({C,content,text,label,lines,rect,rule,arrow,image,mark
   const desktop=mark(20,22,19)+label(48,35,'MODI STUDIO',10,C.ink)+text(20,97,content.name.toUpperCase(),38,C.ink,{weight:600,spacing:-1})+text(21,129,'Founder · Product Builder · Software Developer',14.5,C.muted)+text(21,182,'Useful software. Thoughtfully shipped.',23,C.ink)+label(22,229,'WINDOWS / ANDROID / WEB',9.5);
   const compact=mark(20,14,26)+label(55,35,'MODI STUDIO',22,C.ink)+text(20,94,content.name.toUpperCase(),48,C.ink,{weight:600,spacing:-1})+text(22,139,'Founder @ Modi Studio',30,C.muted)+text(22,177,'Product Builder · Software Developer',28,C.muted)+text(22,224,'Useful software. Thoughtfully shipped.',30,C.ink)+label(22,258,'WINDOWS / ANDROID / WEB',20);
   b+=responsive(desktop,compact);
-  b+=image('somya-modi.webp',634,24,182,220,'clip-path="url(#portrait)"');
-  b+=rect(634,148,182,96,'url(#fade)',0);
+  b+=image('illustrations/somya-editorial.webp',620,8,220,259);
+  b+='<path class="trace" d="M600 214V46Q600 20 626 20h192" fill="none" stroke="'+C.orange+'" stroke-opacity=".4" stroke-width=".8" stroke-dasharray="6 90"/>';
+ b+=rect(582,70,48,25,C.raised,5,C.line)+label(591,86,'.EXE',8)+rect(788,176,49,25,C.raised,5,C.line)+label(797,192,'.APK',8);
   b+='<path d="M624 61V17h42M787 251h37v-42" fill="none" stroke="'+C.orange+'" stroke-width="1"/>';
-  b+=label(664,262,'FOUNDER / PRODUCT',8,C.dim);
+  b+=rect(620,217,220,53,'url(#fade)',0);
   save('hero',860,270,'Somya Modi — Modi Studio',content.role+'. Useful software. Thoughtfully shipped. Windows / Android / Web.',b,'<clipPath id="portrait"><path d="M634 24H773Q816 24 816 67V213L779 244H634Z"/></clipPath>');
 
   section('building-heading','01','CURRENTLY BUILDING','Products, in the world.');
@@ -21,7 +22,8 @@ module.exports = function({C,content,text,label,lines,rect,rule,arrow,image,mark
     label(22,28,'FLAGSHIP / WINDOWS DESKTOP',9.5,C.orange)+image('vayli.png',22,47,28,28)+text(62,73,'Vayli',29,C.ink,{weight:600})+lines(22,113,['A useful workspace for','the Windows notch.'],16,23,C.ink)+lines(22,178,['Clipboard · Calendar','File shelf · System'],12,20)+rect(22,217,134,31,C.raised,6,C.line)+text(35,237,'OPEN VAYLI',11,C.ink,{weight:600})+arrow(131,232,10),
     label(22,29,'FLAGSHIP / WINDOWS',22,C.orange)+image('vayli.png',22,51,40,40)+text(80,89,'Vayli',48,C.ink,{weight:600})+lines(22,135,['A useful workspace for','the Windows notch.'],30,39,C.ink)+text(22,215,'Clipboard · Calendar · File shelf',22,C.muted)+text(22,253,'OPEN VAYLI',28,C.ink,{weight:600})+arrow(221,244,21)
   );
-  b+=responsive(image('vayli-ui.webp',362,25,474,224),image('vayli-ui.webp',430,61,408,193));
+  b+='<circle class="signal" cx="837" cy="15" r="2.5" fill="'+C.orange+'"/>';
+ b+=responsive(image('vayli-ui.webp',362,25,474,224),image('vayli-ui.webp',430,61,408,193));
   save('vayli',860,272,'Vayli — flagship Windows desktop utility',content.vayli.description+' '+content.vayli.features+'. Open Vayli.',b);
 
   content.games.forEach((g,i)=>{
@@ -35,7 +37,8 @@ module.exports = function({C,content,text,label,lines,rect,rule,arrow,image,mark
   section('selected-heading','02','SELECTED WORK','Built with purpose.');
 
   content.projects.forEach((p,i)=>{
-    b=rect(.5,.5,399,141,C.bg,10,C.line)+label(20,23,p.category,8.5)+text(20,55,p.name,19,C.ink,{weight:600})+text(20,83,p.cardDescription,13,C.muted)+text(20,121,p.tech,10.5,C.dim)+arrow(367,117,12);
+    const motifs=['M340 22h30v24h-30zM345 28h8v8h-8zM358 28h7m-7 5h7','M340 43V24l12-5 12 5v19m-16-8h7v8m-16 0h26','M340 44V21h26v23m-21-17h5m5 0h5m-15 6h5m5 0h5m-15 6h5m5 0h5','M338 33h8l5-10 8 21 5-11h9'];
+ b=rect(.5,.5,399,141,C.bg,10,C.line)+'<path d="'+motifs[i]+'" fill="none" stroke="'+C.orange+'" stroke-width=".8" opacity=".35"/>'+label(20,23,p.category,8.5)+text(20,55,p.name,19,C.ink,{weight:600})+text(20,83,p.cardDescription,13,C.muted)+text(20,121,p.tech,10.5,C.dim)+arrow(367,117,12);
     save(p.id,400,150,p.name,p.description+' '+p.tech+'. View project on GitHub.',b);
   });
 
@@ -68,9 +71,12 @@ module.exports = function({C,content,text,label,lines,rect,rule,arrow,image,mark
   let pd=label(20,20,'04 / FROM IDEA TO RELEASE',9.5,C.orange),pm=label(20,24,'04 / FROM IDEA TO RELEASE',22,C.orange);
   ['IDEA','DESIGN','BUILD','TEST','SHIP'].forEach((step,i)=>{
     const x=20+i*168;
-    pd+=rect(x,40,148,43,i===4?'#241A14':C.panel,6,i===4?'#67432D':C.line)+text(x+18,66,step,12,i===4?C.light:C.muted,{weight:600});
-    pm+=rect(x,44,148,54,i===4?'#241A14':C.panel,7,i===4?'#67432D':C.line)+text(x+14,79,step,26,i===4?C.light:C.muted,{weight:600});
-    if(i<4){pd+=arrow(x+154,62,7,C.dim);pm+=arrow(x+154,71,7,C.dim);}
+ const symbols=['M0 8a7 7 0 1 1 11 6v4H4v-4A7 7 0 0 1 0 8m4 14h7','M0 2h19v19H0zM5 7h9m-9 5h6','M6 4 0 10l6 6m7-12 6 6-6 6','M0 11l7 7L20 2','M0 18V0h20v18m-15-5 5-6 5 6m-5-6v14'];
+ const pdIcon='<g transform="translate('+(x+12)+' 53) scale(.65)" fill="none" stroke="'+C.dim+'" stroke-width="1.4"><path d="'+symbols[i]+'"/></g>';
+ const pmIcon='<g transform="translate('+(x+9)+' 63) scale(.7)" fill="none" stroke="'+C.dim+'" stroke-width="1.5"><path d="'+symbols[i]+'"/></g>';
+    pd+=rect(x,40,148,43,i===4?'#241A14':C.panel,6,i===4?'#67432D':C.line)+text(x+36,66,step,12,i===4?C.light:C.muted,{weight:600});
+    pm+=rect(x,44,148,54,i===4?'#241A14':C.panel,7,i===4?'#67432D':C.line)+text(x+31,79,step,26,i===4?C.light:C.muted,{weight:600});
+    pd+=pdIcon;pm+=pmIcon; if(i<4){pd+=arrow(x+154,62,7,C.dim);pm+=arrow(x+154,71,7,C.dim);}
   });
   save('process',860,106,'From idea to release','Idea → Design → Build → Test → Ship.',b+responsive(pd,pm));
 
