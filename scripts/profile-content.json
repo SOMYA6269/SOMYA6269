@@ -23,12 +23,12 @@
       "category": "ANDROID / PUZZLE",
       "icon": "arrow-maze.webp",
       "description": "Directional maze puzzles. Plan each move to clear the arrows' escape paths.",
-      "desktopLines": [
+      "url": "https://play.google.com/store/apps/details?id=com.modistudio.arrowmaze",
+      "about": "https://modistudio.online/games/arrow-maze",
+      "cardLines": [
         "Directional maze puzzles.",
         "Plan each move. Clear the path."
-      ],
-      "url": "https://play.google.com/store/apps/details?id=com.modistudio.arrowmaze",
-      "about": "https://modistudio.online/games/arrow-maze"
+      ]
     },
     {
       "id": "draw-shapes",
@@ -36,12 +36,12 @@
       "category": "ANDROID / DRAWING",
       "icon": "draw-shapes.webp",
       "description": "Guided shape tracing and drawing challenges for creativity, shape recognition and accuracy.",
-      "desktopLines": [
-        "Guided shape tracing.",
-        "A little play. A little discovery."
-      ],
       "url": "https://play.google.com/store/apps/details?id=com.modistudio.drawshapes",
-      "about": "https://modistudio.online/games/draw-shapes"
+      "about": "https://modistudio.online/games/draw-shapes",
+      "cardLines": [
+        "Guided shape tracing",
+        "and drawing challenges."
+      ]
     }
   ],
   "projects": [
@@ -55,7 +55,8 @@
         "profiles, a gallery and booking."
       ],
       "tech": "React · JavaScript",
-      "repo": "House-Of-Shades"
+      "repo": "House-Of-Shades",
+      "cardDescription": "Artist profiles, gallery and booking."
     },
     {
       "id": "prime-properties",
@@ -67,7 +68,8 @@
         "listings, filtering and management."
       ],
       "tech": "Node.js · Express · MongoDB",
-      "repo": "statebackend"
+      "repo": "statebackend",
+      "cardDescription": "Property listings, filters and management."
     },
     {
       "id": "hotel-lagan-palace",
@@ -79,7 +81,8 @@
         "accommodations and property imagery."
       ],
       "tech": "React · TypeScript",
-      "repo": "HotelLaganPalace"
+      "repo": "HotelLaganPalace",
+      "cardDescription": "Accommodations and property imagery."
     },
     {
       "id": "scorehub-live",
@@ -91,7 +94,8 @@
         "for managing teams and match events."
       ],
       "tech": "TypeScript · Node.js · Socket.IO",
-      "repo": "Sports-Planning-Assistant"
+      "repo": "Sports-Planning-Assistant",
+      "cardDescription": "Live scores and match management."
     }
   ],
   "stack": [

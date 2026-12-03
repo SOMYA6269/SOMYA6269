@@ -1,97 +1,105 @@
-// Dependency-free authoring tool. GitHub only serves the generated static assets.
+// Static README authoring. No scripts or external fonts run on the profile.
 const fs = require('node:fs');
 const path = require('node:path');
+const type = require('./svg-type.cjs');
 const content = require('./profile-content.json');
 const root = path.resolve(__dirname, '..');
-const out = path.join(root, 'assets', 'profile');
-fs.mkdirSync(out, { recursive: true });
-
-const C = { bg: '#0B0F1A', panel: '#111723', raised: '#19212D', line: '#293241', ink: '#F3EFE7', muted: '#A8B3C5', dim: '#748298', orange: '#FF6A00' };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
-const text = (x, y, value, size = 24, fill = C.ink, attrs = '') => `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" ${attrs}>${esc(value)}</text>`;
-const lines = (x, y, values, size = 24, gap = 34, fill = C.ink, attrs = '') => values.map((s, i) => text(x, y + i * gap, s, size, fill, attrs)).join('');
-const label = (x, y, value, size = 15, fill = C.orange) => text(x, y, value, size, fill, 'font-family="Consolas,monospace" letter-spacing="1.8"');
-const rect = (x, y, w, h, fill = C.panel, r = 16, stroke = 'none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
-const line = (x1, y1, x2, y2, stroke = C.line) => `<path d="M${x1} ${y1}H${x2}" transform="translate(0 ${y2 - y1})" stroke="${stroke}"/>`;
-const image = (file, x, y, w, h, extra = '') => {
-  const ext = path.extname(file).slice(1);
-  const mime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' }[ext];
-  return `<image x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" href="data:${mime};base64,${fs.readFileSync(path.join(root, 'assets', file)).toString('base64')}" ${extra}/>`;
+const out = path.join(root, 'assets/profile');
+const C = {bg:'#0C0E12',panel:'#111419',raised:'#191D24',line:'#282E37',ink:'#EAE7E1',muted:'#A5ABB5',dim:'#858D99',orange:'#F26A21',light:'#FF8A3D',deep:'#D94F0B'};
+const text = type.text;
+const label = (x,y,s,size=10,fill=C.dim) => text(x,y,s,size,fill,{spacing:1.2});
+const lines = (x,y,a,size=14,gap=21,fill=C.muted,opts={}) => a.map((s,i)=>text(x,y+i*gap,s,size,fill,opts)).join('');
+const rect = (x,y,w,h,fill=C.panel,r=10,stroke='none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
+const rule = (x,y,w,color=C.line) => `<path d="M${x} ${y}h${w}" stroke="${color}" stroke-width=".7"/>`;
+const arrow = (x,y,s=10,color=C.orange) => `<path d="M${x} ${y}h${s}m-${s*.4} -${s*.4} ${s*.4} ${s*.4}-${s*.4} ${s*.4}" fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rasterDimensions = require('./raster-dimensions.json');
+const rasters = new Map();
+const image = (file,x,y,w,h,extra='') => {
+  if(!rasters.has(file)) {
+    const id='raster'+rasters.size, [rw,rh]=rasterDimensions[file];
+    const mime=file.endsWith('.webp')?'image/webp':'image/png';
+    rasters.set(file,{id,svg:'<symbol id="'+id+'" viewBox="0 0 '+rw+' '+rh+'" preserveAspectRatio="xMidYMid slice"><image width="'+rw+'" height="'+rh+'" href="data:'+mime+';base64,'+fs.readFileSync(path.join(root,'assets',file)).toString('base64')+'"/></symbol>'});
+  }
+  const use='<use href="#'+rasters.get(file).id+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>';
+  return extra?'<g '+extra+'>'+use+'</g>':use;
 };
-const arrow = (x, y, size = 22, color = C.orange) => `<path d="M${x} ${y}h${size}m-${size * .4} -${size * .4} ${size * .4} ${size * .4}-${size * .4} ${size * .4}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-const defs = `<radialGradient id="warm"><stop stop-color="${C.orange}" stop-opacity=".16"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".94"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="${C.line}" stroke-opacity=".38"/></pattern>`;
-function save(name, w, h, title, description, body, extraDefs = '') {
-  fs.writeFileSync(path.join(out, name + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
-<title id="title">${esc(title)}</title><desc id="desc">${esc(description)}</desc>
-<defs>${defs}${extraDefs}</defs>
-<g font-family="Segoe UI,Arial,sans-serif">${body}</g>
-</svg>\n`);
+const mark = (x,y,s=20) => {
+  let svg=fs.readFileSync(path.join(root,'assets/brand/modi-studio-mark.svg'),'utf8').replace(/<!--[\s\S]*?-->/g,'');
+  let inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>')).replaceAll('#111111',C.ink).replaceAll('#FF6B00',C.orange).replace(/>\s+</g,'><').trim();
+  return `<g transform="translate(${x} ${y}) scale(${s/100})">${inner}</g>`;
+};
+const icon = (id,x,y,s=22) => {
+  const svg=fs.readFileSync(path.join(root,'assets/technology',id+'.svg'),'utf8');
+  const vb=(svg.match(/viewBox="([^"]+)"/)||[])[1].split(/\s+/).map(Number);
+  const inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>')).replace(/fill="(?!none)[^"]*"/g,`fill="${C.muted}"`).replace(/stroke="(?!none)[^"]*"/g,`stroke="${C.muted}"`);
+  return `<g fill="${C.muted}" transform="translate(${x} ${y}) scale(${s/vb[2]})">${inner}</g>`;
+};
+const responsive=(desktop,compact)=>`<g class="desktop">${desktop}</g><g class="compact">${compact}</g>`;
+function save(id,w,h,title,desc,body,extra='') {
+  const defs=type.definitions()+[...rasters.values()].map(r=>r.svg).join('');
+  rasters.clear();
+  const common=`<style>.compact{display:none}@media(max-width:600px){.desktop{display:none}.compact{display:inline}}</style><radialGradient id="glow"><stop stop-color="${C.orange}" stop-opacity=".1"/><stop offset="1" stop-color="${C.orange}" stop-opacity="0"/></radialGradient><linearGradient id="fade" x2="0" y2="1"><stop offset=".6" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".9"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.line}" stroke-width=".5" stroke-opacity=".5"/></pattern>`;
+  fs.writeFileSync(path.join(out,id+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc"><title id="title">${type.esc(title)}</title><desc id="desc">${type.esc(desc)}</desc><defs>${common}${defs}${extra}</defs>${body}</svg>\n`);
 }
-require('./profile-panels.cjs')({ C, content, text, lines, label, rect, line, image, arrow, save });
+fs.mkdirSync(out,{recursive:true});
+require('./profile-panels.cjs')({C,content,text,label,lines,rect,rule,arrow,image,mark,icon,responsive,save,width:type.width});
+const esc=type.esc;
+const panel=(id,alt,width='100%')=>`<img src="assets/profile/${id}.svg" width="${width}" alt="${esc(alt)}">`;
+const linked=(id,alt,url,width='100%')=>`<a href="${esc(url)}">${panel(id,alt,width)}</a>`;
+const row=cards=>'<p>\n'+cards.join('\n')+'\n</p>';
+const url=p=>'https://github.com/SOMYA6269/'+p.repo;
+const L=content.links;
+const readme=`<!-- Static portfolio generated by scripts/build-profile.cjs. Content: scripts/profile-content.json. -->
+${panel('hero',content.name+' — Founder @ Modi Studio · Product Builder · Software Developer. Useful software. Thoughtfully shipped. Windows / Android / Web.')}
 
-// Linked images are intentionally direct children of their anchors. GitHub's
-// sanitizer rewrites nested <a><picture><img> links. Fixed card widths with
-// max-width supplied by GitHub let two columns wrap naturally on narrow screens.
-const panel = (id, alt, width = '100%') => `<img src="assets/profile/${id}.svg" width="${width}" alt="${esc(alt)}">`;
-const linked = (id, alt, url, width = '100%') => `<a href="${esc(url)}">${panel(id, alt, width)}</a>`;
-const row = cards => '<p>\n' + cards.join('\n') + '\n</p>';
-const projectUrl = p => 'https://github.com/SOMYA6269/' + p.repo;
-const L = content.links;
-const readme = `<!-- Generated by scripts/build-profile.cjs. Edit scripts/profile-content.json for content. -->
-${panel('hero', content.name + ' — ' + content.role + '. ' + content.positioning)}
+<p><sub><a href="${L.studio}">Modi Studio</a> &nbsp; / &nbsp; <a href="${L.vayli}">Vayli</a> &nbsp; / &nbsp; <a href="${L.linkedin}">LinkedIn</a></sub></p>
 
-<p><strong><a href="${L.studio}">Modi Studio</a> &nbsp; / &nbsp; <a href="${L.vayli}">Vayli</a> &nbsp; / &nbsp; <a href="${L.linkedin}">LinkedIn</a></strong></p>
+${panel('building-heading','01 / Currently Building — Products, in the world.')}
 
-${panel('metadata', 'Founder: Modi Studio. Flagship: Vayli. Platforms: Windows, Android and Web. Status: Building and shipping.', '650')}
+${linked('vayli','Vayli — flagship Windows desktop utility. '+content.vayli.description+' '+content.vayli.features+'. Open Vayli.',L.vayli)}
 
-${linked('vayli', '01 / Building — Vayli, flagship Windows utility. ' + content.vayli.description + ' ' + content.vayli.features + '. Open Vayli.', L.vayli)}
+${row(content.games.map(g=>linked(g.id,g.name+'. '+g.category+'. '+g.description+' Open Google Play.',g.url,'400')))}
 
-${row(content.games.map(g => linked(g.id, g.name + '. Android game. ' + g.description + ' Open Google Play.', g.url, '414')))}
+${panel('selected-heading','02 / Selected Work — Built with purpose.')}
 
-${panel('selected-heading', '02 / Selected Work — Built with purpose.')}
+${row(content.projects.slice(0,2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
 
-${row(content.projects.slice(0, 2).map(p => linked(p.id, p.name + '. ' + p.description + ' ' + p.tech + '. View project on GitHub.', projectUrl(p), '414')))}
+${row(content.projects.slice(2).map(p=>linked(p.id,p.name+'. '+p.description+' '+p.tech+'. View project.',url(p),'400')))}
 
-${row(content.projects.slice(2).map(p => linked(p.id, p.name + '. ' + p.description + ' ' + p.tech + '. View project on GitHub.', projectUrl(p), '414')))}
+${panel('technology-heading','03 / Technology — The working toolkit.')}
 
-${panel('technology', '03 / Technology — ' + content.stack.map(x => x.label + ': ' + x.lines.join('. ')).join('; '))}
+${panel('development','Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic monochrome technology marks.')}
 
-${panel('founder-story', '04 / About — Idea → Design → Build → Test → Ship. ' + content.story)}
+${row([panel('backend','Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.','400'),panel('tools','Tools — Git, GitHub, VS Code and Figma.','400')])}
 
-**Building useful software at Modi Studio.**
+${panel('process','04 / From Idea to Release — Idea → Design → Build → Test → Ship.')}
 
-[Studio](${L.studio}) · [Vayli](${L.vayli}) · [GitHub](${L.github}) · [LinkedIn](${L.linkedin}) · [YouTube](${L.youtube}) · [Instagram](${L.instagram})
+<p><sub>Modi Studio is my independent software studio, where I take product ideas from concept to launch.<br>Product thinking. UI/UX. Development. Testing, optimization and iteration.</sub></p>
+
+${panel('footer','Building useful software at Modi Studio.')}
+
+<p><sub><a href="${L.studio}">Studio</a> · <a href="${L.vayli}">Vayli</a> · <a href="${L.github}">GitHub</a> · <a href="${L.linkedin}">LinkedIn</a> · <a href="${L.youtube}">YouTube</a> · <a href="${L.instagram}">Instagram</a></sub></p>
 
 <details>
-<summary>Read the portfolio in text</summary>
+<summary>Portfolio details &amp; links</summary>
 
-# ${content.name}
+### ${content.name}
 
-Founder @ ${content.studio} · Product Builder / Software Developer
+Founder @ ${content.studio} · Product Builder · Software Developer
 
 ${content.positioning}
 
-## Products
-
 **[Vayli](${L.vayli}) — Windows desktop utility.** ${content.vayli.description} ${content.vayli.detail}
 
-${content.games.map(g => `**[${g.name}](${g.url}) — Android game.** ${g.description} [Product page](${g.about}).`).join('\n\n')}
+${content.games.map(g=>`**[${g.name}](${g.url}) — Android game.** ${g.description} [Product page](${g.about}).`).join('\n\n')}
 
-## Selected Work
+${content.projects.map(p=>`**[${p.name}](${url(p)})** — ${p.description} ${p.tech}.`).join('\n\n')}
 
-${content.projects.map(p => `**[${p.name}](${projectUrl(p)})** — ${p.description} ${p.tech}.`).join('\n\n')}
-
-## Technology
-
-${content.stack.map(s => `**${s.label}:** ${s.lines.join(' · ')}`).join('\n\n')}
-
-## About
-
-Idea → Design → Build → Test → Ship.
+${content.stack.map(s=>`**${s.label}:** ${s.lines.join(' · ')}`).join('\n\n')}
 
 ${content.story}
 
 </details>
 `;
-fs.writeFileSync(path.join(root, 'README.md'), readme);
-console.log(`Generated README.md and ${fs.readdirSync(out).length} modular SVG assets.`);
+fs.writeFileSync(path.join(root,'README.md'),readme);
+console.log('Built compact static portfolio.');
