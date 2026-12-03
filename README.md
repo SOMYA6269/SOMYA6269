@@ -1,106 +1,83 @@
-# 👋 Hi, I'm Somya Modi
+<img src="assets/hero.svg" width="100%" alt="Somya Modi — Founder, Modi Studio">
 
 ### Founder @ Modi Studio · Product Builder · Software Developer
 
-I’m the founder of **[Modi Studio](https://modistudio.online)**, an independent software studio focused on building useful, polished and practical digital products for **Windows, Android and the web**.
+I build and ship useful software for Windows, Android and the web.
 
-I enjoy taking products from an idea to something people can actually use — from product design and development to testing, optimization and launch.
+**[Modi Studio](https://modistudio.online)** &nbsp; / &nbsp; **[Vayli](https://vayli.in)** &nbsp; / &nbsp; **[LinkedIn](https://www.linkedin.com/company/138694433/)**
 
----
+<br>
 
-## 🚀 What I'm Building
+## What I'm Building
 
-### 🖥️ Vayli
-A modern Windows utility designed to turn the Windows notch into a useful everyday workspace.
+<table>
+<tr><td>
+<img src="assets/vayli.png" width="48" height="48" alt="Vayli icon">
+<h3>Vayli</h3>
+<p><strong>Windows · Desktop utility</strong></p>
+<p>A useful workspace in the Windows notch. Clipboard history, a file shelf, timers and music controls, one hover away.</p>
+<p><a href="https://vayli.in"><strong>Explore Vayli →</strong></a></p>
+</td></tr>
+</table>
 
-Vayli brings tools like clipboard history, calendar, file shelf, timers, system information, music controls and quick sharing into one focused experience.
+<table>
+<tr><td>
+<img src="assets/arrow-maze.webp" width="48" height="48" alt="Arrow Maze icon">
+<h3>Arrow Maze</h3>
+<p><strong>Android · Puzzle game</strong></p>
+<p>Directional maze puzzles. Plan the order of your moves to clear each arrow's escape path.</p>
+<p><a href="https://play.google.com/store/apps/details?id=com.modistudio.arrowmaze"><strong>Google Play →</strong></a> · <a href="https://modistudio.online/games/arrow-maze">About the game</a></p>
+</td></tr>
+</table>
 
-→ **[Visit Vayli](https://vayli.in)**
+<table>
+<tr><td>
+<img src="assets/draw-shapes.webp" width="48" height="48" alt="Draw Shapes icon">
+<h3>Draw Shapes</h3>
+<p><strong>Android · Drawing game</strong></p>
+<p>Guided shape tracing and drawing challenges that bring creativity, shape recognition and accuracy into play.</p>
+<p><a href="https://play.google.com/store/apps/details?id=com.modistudio.drawshapes"><strong>Google Play →</strong></a> · <a href="https://modistudio.online/games/draw-shapes">About the game</a></p>
+</td></tr>
+</table>
 
-### 🧩 Arrow Maze
-A puzzle game built for Android with hundreds of handcrafted levels and a simple, challenging gameplay experience.
+<br>
 
-→ **Available on Google Play**
+## Selected Projects
 
-### 🎨 Draw Shapes
-A simple shape-drawing game built for Android, designed to be lightweight, accessible and fun.
+**[House of Shades](https://github.com/SOMYA6269/House-Of-Shades)** · `JavaScript` `React`<br>
+A tattoo studio website with artist profiles, a work gallery and a booking interface.
 
-→ **Available on Google Play**
+**[Hotel Lagan Palace](https://github.com/SOMYA6269/HotelLaganPalace)** · `TypeScript` `React`<br>
+A hotel website presenting accommodations and property imagery.
 
----
+**[Prime Properties API](https://github.com/SOMYA6269/statebackend)** · `Node.js` `Express` `MongoDB`<br>
+A real estate backend for property listings, filtering and management.
 
-## 🛠️ What I Work With
+<br>
 
-**Languages & Development**
+## Tech Stack
 
-`Java` · `Kotlin` · `JavaScript` · `TypeScript`
+**Development**<br>
+`Android` `Kotlin` `Java` · `React` `Next.js` · `TypeScript` `JavaScript`
 
-**Platforms & Frameworks**
+**Backend & Services**<br>
+`Node.js` `Express` · `Firebase` `MongoDB` · `REST APIs`
 
-`Android` · `React` · `Next.js` · `Node.js` · `Windows`
+**Tools**<br>
+`Git` `GitHub` · `VS Code` `Figma`
 
-**Backend & Services**
+<br>
 
-`Firebase` · `MongoDB` · `REST APIs`
+## From Idea to Release
 
-**Tools**
+Modi Studio is my independent software studio. I work across product ideas, UI/UX, software development, testing, optimization and shipping — with the same attention to how a product works and how it feels to use.
 
-`Git` · `GitHub` · `VS Code` · `Figma`
+My approach is practical: find a useful problem, design a clear experience, build it carefully, and keep improving after launch.
 
----
-
-## 📌 Featured Projects
-
-| Project | Description |
-|---|---|
-| **Vayli** | Windows productivity and utility app |
-| **Arrow Maze** | Android puzzle game |
-| **Draw Shapes** | Android drawing game |
-| **SnapMind** | Local-first photo and memory search |
-| **Nearvoo** | Hyperlocal community platform |
-| **EstateFlow** | Real-estate focused digital platform |
-
----
-
-## 🎯 My Approach
-
-I care about three things when building software:
-
-**Build useful.**  
-Solve a real problem instead of adding unnecessary complexity.
-
-**Design thoughtfully.**  
-Interfaces should feel simple, fast and intentional.
-
-**Ship consistently.**  
-An idea becomes valuable when it is actually built, tested and delivered.
-
----
-
-## 🏢 Modi Studio
-
-**Modi Studio** is where I build, experiment and ship software products.
-
-From Windows utilities and Android applications to web platforms and experimental ideas, the goal is simple:
-
-> **Build useful software. Make it feel great. Ship it.**
-
-🌐 **[modistudio.online](https://modistudio.online)**  
-🖥️ **[vayli.in](https://vayli.in)**
+<br>
 
 ---
 
-## 🤝 Let's Connect
+**Building useful software at Modi Studio.**
 
-I'm interested in **product ideas, software development, collaborations and building interesting things from scratch.**
-
-**Website:** [modistudio.online](https://modistudio.online)  
-**LinkedIn:** [Somya Modi](https://www.linkedin.com/)  
-**YouTube:** [Modi Studio](https://www.youtube.com/)  
-**Instagram:** [@modistudio](https://www.instagram.com/)
-
----
-
-### Build · Ship · Improve.
-
-**Somya Modi — Founder, Modi Studio**
+[Studio](https://modistudio.online) · [Vayli](https://vayli.in) · [LinkedIn](https://www.linkedin.com/company/138694433/)
