@@ -5,9 +5,11 @@ module.exports = k => {
   const checked=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(availability.checkedOn+'T00:00:00Z')).toUpperCase();
   const {C,content,text,label,lines,rect,rule,arrow,image,mark,icon,responsive,save,width}=k;
   const bg=(w,h)=>rect(.5,.5,w-1,h-1,C.bg,12);
+  // Restore the earlier charcoal panels and quiet grey outlines (963ee5b).
+  const frame=(w,h)=>rect(.5,.5,w-1,h-1,C.panel,10,C.line);
   const heading=(id,n,kicker,title)=>save(id,860,70,title,`${n} / ${kicker}. ${title}`,bg(860,70)+responsive(label(24,22,`${n} / ${kicker}`,9,C.orange)+text(24,53,title,22,C.ink,{weight:600}),label(24,24,`${n} / ${kicker}`,21,C.orange)+text(24,61,title,34,C.ink,{weight:600})));
   heading('building-heading','01','THE PRODUCTS','Products, in the world.');
-  let b=bg(860,340)+rect(1,1,858,338,'url(#glow)',12)+rule(24,1,135,C.orange);
+  let b=frame(860,340)+rect(1,1,858,338,'url(#glow)',10)+rule(24,1,135,C.orange);
   b+=responsive(
     label(24,30,'FLAGSHIP / WINDOWS DESKTOP',10,C.orange)+image('vayli.png',24,58,38,38)+text(76,92,'Vayli',38,C.ink,{weight:600})+lines(24,140,['A useful workspace for','the Windows notch.'],17,25,C.ink)+lines(24,211,['Clipboard · Calendar','File shelf · System'],12,21)+rect(24,272,150,34,C.raised,6,C.line)+text(38,294,'OPEN VAYLI',12,C.ink,{weight:600})+arrow(147,289,12),
     label(24,32,'FLAGSHIP / WINDOWS',22,C.orange)+image('vayli.png',24,65,42,42)+text(83,105,'Vayli',52,C.ink,{weight:600})+lines(24,166,['A useful workspace for','the Windows notch.'],30,39,C.ink)+lines(24,260,['Clipboard · Calendar','File shelf · System'],24,33)+text(24,326,'OPEN VAYLI',27,C.ink,{weight:600})+arrow(220,317,20)
@@ -19,7 +21,7 @@ module.exports = k => {
 
   // Different game identities: directional board versus a drawing canvas.
   content.games.forEach((g,i)=>{
-    b=bg(400,218)+rule(20,1,i?44:96,C.orange)+image(g.icon,20,24,34,34)+text(66,44,g.name,21,C.ink,{weight:600})+label(66,64,g.category,9);
+    b=frame(400,218)+rule(20,1,i?44:96,C.orange)+image(g.icon,20,24,34,34)+text(66,44,g.name,21,C.ink,{weight:600})+label(66,64,g.category,9);
     if(!i){b+=rect(262,78,118,118,C.panel,8,C.line);for(let x=0;x<4;x++)for(let y=0;y<4;y++)b+='<circle cx="'+(277+x*29)+'" cy="'+(93+y*29)+'" r="1" fill="'+C.line+'"/>';b+='<path class="maze-route" d="M278 177V93h58v57h28m-5-5 5 5-5 5" fill="none" stroke="'+C.orange+'" stroke-width="1.8"/>';}
     else {b+='<path d="M276 92h103M276 119h103M276 146h103M276 173h103" stroke="'+C.line+'" stroke-width=".5"/><path class="draw-route" d="M287 169 328 90l40 79zM307 150q21-23 42 0" fill="none" stroke="'+C.light+'" stroke-width="1.5"/>';}
     b+=lines(20,105,i?['Guided shape tracing.','Drawing, with a little play.']:['Directional maze puzzles.','Plan the order. Clear the path.'],13,22);
@@ -28,7 +30,7 @@ module.exports = k => {
   });
   heading('selected-heading','02','SELECTED WORK','Built with purpose.');
   content.projects.forEach((p,i)=>{
-    b=bg(400,146)+rule(20,135,360)+label(20,22,p.category,9)+text(20,55,p.name,19,C.ink,{weight:600})+text(20,83,p.cardDescription,13,C.muted)+text(20,118,p.tech,10.5,C.muted)+arrow(366,114,12);
+    b=rect(.5,.5,399,145,C.bg,10,C.line)+rule(20,135,360)+label(20,22,p.category,9)+text(20,55,p.name,19,C.ink,{weight:600})+text(20,83,p.cardDescription,13,C.muted)+text(20,118,p.tech,10.5,C.muted)+arrow(366,114,12);
     const motifs=['M337 16h40v34h-40zM343 22h12v12h-12zM360 23h11m-11 6h11m-28 12h28','M344 49V20l13-6 13 6v29m-20-16h14m-14 7h14','M343 49V16h29v33m-23-26h6m5 0h6m-17 8h6m5 0h6m-17 8h6m5 0h6','M337 33h10l5-13 8 26 6-13h12'];
     b+='<path d="'+motifs[i]+'" fill="none" stroke="'+C.orange+'" stroke-width=".8" opacity=".3"/>';
     save(p.id,400,154,p.name,p.description+' '+p.tech+'. View project on GitHub.',b);
@@ -43,9 +45,9 @@ module.exports = k => {
   const ids=['android','kotlin','java','react','nextjs','typescript','javascript'],names=['Android','Kotlin','Java','React','Next.js','TypeScript','JavaScript'];
   let d=label(24,25,'BUILD / NATIVE + WEB',9,C.orange),m=label(24,25,'BUILD / NATIVE + WEB',21,C.orange);
   ids.forEach((id,i)=>{const x=74+i*110;d+=rect(x-14,40,58,55,C.panel,6,C.line)+icon(id,x+1,47,24)+text(x+13-width(names[i],10.5)/2,115,names[i],10.5,C.muted);const cx=30+i*118;m+=icon(id,cx+22,44,42)+text(cx+43-width(names[i],21)/2,118,names[i],21,C.muted);});
-  save('development',860,142,'Build toolkit',names.join(', ')+'. Authentic technology marks.',bg(860,142)+responsive(d,m));
+  save('development',860,142,'Build toolkit',names.join(', ')+'. Authentic technology marks.',frame(860,142)+responsive(d,m));
   for(const g of [{id:'backend',title:'BACKEND / SERVICES',ids:['nodejs','express','firebase','mongodb',null],names:['Node.js','Express','Firebase','MongoDB','REST APIs']},{id:'tools',title:'TOOLS / STUDIO DESK',ids:['git','github','vscode','figma'],names:['Git','GitHub','VS Code','Figma']}]){
-    b=bg(400,118)+label(20,24,g.title,9,C.orange)+rule(20,36,360);
+    b=frame(400,118)+label(20,24,g.title,9,C.orange)+rule(20,36,360);
     g.ids.forEach((id,i)=>{const x=20+i*(g.ids.length===5?75:94);b+=id?icon(id,x+13,50,23):'<path d="M'+(x+14)+' 55h24m-20 10h16" stroke="'+C.muted+'" stroke-width="1.3"/>';b+=text(x+25-width(g.names[i],10.5)/2,99,g.names[i],10.5,C.muted);});
     save(g.id,400,126,g.title,g.names.join(', '),b);
   }
