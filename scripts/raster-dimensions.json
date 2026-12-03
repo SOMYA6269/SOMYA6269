@@ -22,5 +22,13 @@
   "illustrations/somya-editorial.webp": [
     519,
     600
+  ],
+  "illustrations/workspace/somya-workspace-atlas.webp": [
+    960,
+    960
+  ],
+  "illustrations/workspace/somya-workspace-idle.webp": [
+    180,
+    180
   ]
 }

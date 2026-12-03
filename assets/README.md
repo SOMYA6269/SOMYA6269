@@ -48,6 +48,10 @@ Identity, founder positioning and the technology list are preserved from the own
 - ScoreHub Live: `README.md`, `package.json`, `models/` and `routes/` in [Sports-Planning-Assistant](https://github.com/SOMYA6269/Sports-Planning-Assistant); no individual-authorship or adoption claim is made.
 - Social links: [Vayli About](https://vayli.in/about/). YouTube `@vayli.in1` and Instagram `modistudi0` returned 200. LinkedIn returns 999 to automated requests; its existing studio URL is preserved.
 
-## Signature visual iteration
+## Previous signature iteration
 
-The hero now uses an explicitly requested illustrated derivative generated with built-in image_gen. See [portrait provenance, prompt and references](illustrations/README.md). Technology marks retain their source colors, with dark-background contrast adaptations for black/white marks. Contextual project motifs and functional pipeline icons are original SVG details. Two restrained SVG CSS animations honor reduced-motion preferences. Earlier descriptions of a photographic hero, monochrome marks and unanimated visuals refer to the previous iteration.
+That iteration introduced an explicitly requested illustrated derivative generated with built-in image_gen. See [portrait provenance, prompt and references](illustrations/README.md). Technology marks retain their source colors, with dark-background contrast adaptations for black/white marks. Contextual project motifs and functional pipeline icons are original SVG details. Two restrained SVG CSS animations honor reduced-motion preferences. Earlier descriptions of a photographic hero, monochrome marks and unanimated visuals refer to the previous iteration.
+
+## Animated studio iteration
+
+The current hero is a four-frame illustrated laptop workspace with a one-time identity boot sequence. Vayli opens into its authentic screenshot; the existing content and links are preserved. [Workspace provenance, exact prompt, reference research and motion behavior](illustrations/workspace/README.md) document the built-in image_gen source and local SVG implementation. The master PNG is not loaded by the profile. Reduced motion presents the full static identity and product screenshot immediately.
