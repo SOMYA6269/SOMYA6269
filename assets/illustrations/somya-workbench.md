@@ -1,9 +1,0 @@
-# Somya's cinematic workbench
-
-Created with the built-in image_gen tool, using the owner's original `../somya-modi.webp` portrait and existing `somya-editorial.webp` as references. This is conceptual founder artwork; the adjacent Vayli screen is the separately preserved authentic product image.
-
-The original generated output is preserved as `somya-workbench-source.png`. The README embeds `somya-workbench.webp`, resized to 1000 × 667 and encoded at WebP quality 86 (123,952 bytes). The source PNG is not loaded by the profile.
-
-## Exact generation prompt
-
-Original cinematic editorial illustration for Somya Modi's independent software studio portfolio. Landscape composition 3:2. Preserve the reference founder's recognizable facial structure, dark wavy hairstyle, beard, burgundy patterned Nehru vest and white sleeves. A mature expressive hand-drawn animated-film interpretation, clearly illustrated clean ink contours and painterly cel shading, not a photorealistic filter or chibi. Somya sits at a beautifully composed minimalist developer workbench, focused on a graphite laptop angled slightly toward viewer. Warm amber desk-lamp light from left and restrained cool cyan/indigo screen light from right illuminate his face and hands. Dark navy studio background with subtle shelves, a small potted plant, a sketch notebook and one smartphone, naturally integrated. Handcrafted confident linework, rich deep blues with warm copper highlights, soft cinematic atmosphere, sophisticated restrained color, commissioned personal-brand artwork. Founder occupies center-left, environment feels cohesive and intentionally art-directed. Crop waist-up including desk surface, keep entire head and hands. No text, no logos, no readable code, no fake app interface or website screenshots, no extra people, no anime franchise costume, no neon cyberpunk, no random floating icons, no watermark. This is a conceptual illustrated workspace, not an actual product screenshot.

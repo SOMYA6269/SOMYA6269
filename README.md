@@ -28,7 +28,12 @@
 
 <img src="assets/profile/technology-heading.svg" width="100%" alt="03 / Technology — The working toolkit.">
 
-<img src="assets/profile/toolkit.svg" width="100%" alt="The working toolkit — Android, Kotlin, Java, React, Next.js, TypeScript, JavaScript; Node.js, Express, Firebase, MongoDB, REST APIs; Git, GitHub, VS Code and Figma.">
+<img src="assets/profile/development.svg" width="100%" alt="Development — Android, Kotlin, Java, React, Next.js, TypeScript and JavaScript. Authentic technology marks in brand colors.">
+
+<p>
+<img src="assets/profile/backend.svg" width="400" alt="Backend and services — Node.js, Express, Firebase, MongoDB and REST APIs.">
+<img src="assets/profile/tools.svg" width="400" alt="Tools — Git, GitHub, VS Code and Figma.">
+</p>
 
 <img src="assets/profile/workshop.svg" width="100%" alt="Somya&apos;s workshop — actual Vayli interface, Android product icons, founder mascot, GitHub, Figma and a software-building workbench.">
 
@@ -44,14 +49,7 @@
 
 <img src="assets/profile/footer.svg" width="100%" alt="Keep building. Keep shipping. Building useful software at Modi Studio.">
 
-<p>
-<a href="https://modistudio.online"><img src="assets/profile/connect-studio.svg" width="132" alt="Modi Studio"></a>
-<a href="https://vayli.in"><img src="assets/profile/connect-vayli.svg" width="132" alt="Vayli"></a>
-<a href="https://github.com/SOMYA6269"><img src="assets/profile/connect-github.svg" width="132" alt="Github"></a>
-<a href="https://www.linkedin.com/company/138694433/"><img src="assets/profile/connect-linkedin.svg" width="132" alt="Linkedin"></a>
-<a href="https://www.youtube.com/@vayli.in1"><img src="assets/profile/connect-youtube.svg" width="132" alt="Youtube"></a>
-<a href="https://www.instagram.com/modistudi0/"><img src="assets/profile/connect-instagram.svg" width="132" alt="Instagram"></a>
-</p>
+<p><sub><a href="https://modistudio.online">Studio</a> · <a href="https://vayli.in">Vayli</a> · <a href="https://github.com/SOMYA6269">GitHub</a> · <a href="https://www.linkedin.com/company/138694433/">LinkedIn</a> · <a href="https://www.youtube.com/@vayli.in1">YouTube</a> · <a href="https://www.instagram.com/modistudi0/">Instagram</a></sub></p>
 
 <details>
 <summary>Portfolio details &amp; links</summary>

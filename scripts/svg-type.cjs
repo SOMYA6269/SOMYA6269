@@ -15,7 +15,7 @@ function text(x, y, value, size = 14, fill = '#E8E5DE', opts = {}) {
     previous = glyph;
     return use;
   }).join('');
-  const bold = opts.weight >= 600 ? ' stroke="'+fill+'" stroke-width="'+(opts.weight>=700?45:25)+'" stroke-linejoin="round"' : '';
+  const bold = opts.weight >= 600 ? ' stroke="'+fill+'" stroke-width="7" stroke-linejoin="round"' : '';
   return `<g data-text="${esc(value)}" aria-label="${esc(value)}" transform="translate(${x} ${y}) scale(${size / 1000})" fill="${fill}"${bold}>${uses}</g>`;
 }
 function definitions() {
