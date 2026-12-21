@@ -2,20 +2,14 @@
   "schemaVersion": 1,
   "login": "SOMYA6269",
   "source": "GitHub GraphQL contributionCalendar",
-  "updatedOn": "2026-12-20",
-  "from": "2025-12-21T00:00:00.000Z",
-  "to": "2026-12-20T23:59:59.000Z",
-  "totalContributions": 74,
+  "updatedOn": "2026-12-21",
+  "from": "2025-12-22T00:00:00.000Z",
+  "to": "2026-12-21T23:59:59.000Z",
+  "totalContributions": 70,
   "weeks": [
     {
-      "firstDay": "2025-12-21",
+      "firstDay": "2025-12-22",
       "contributionDays": [
-        {
-          "date": "2025-12-21",
-          "contributionCount": 4,
-          "contributionLevel": "FOURTH_QUARTILE",
-          "weekday": 0
-        },
         {
           "date": "2025-12-22",
           "contributionCount": 0,
@@ -2459,6 +2453,12 @@
           "contributionCount": 0,
           "contributionLevel": "NONE",
           "weekday": 0
+        },
+        {
+          "date": "2026-12-21",
+          "contributionCount": 0,
+          "contributionLevel": "NONE",
+          "weekday": 1
         }
       ]
     }
